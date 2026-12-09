@@ -31,6 +31,6 @@ jobs:
           server: ${{ secrets.OVH_HOST }}
           username: ${{ secrets.OVH_USER }}
           password: ${{ secrets.OVH_PASSWORD }}
-          protocol: ftps
+          protocol: ftp
           local-dir: ./dist/
           server-dir: ${{ secrets.OVH_REMOTE_PATH }}
