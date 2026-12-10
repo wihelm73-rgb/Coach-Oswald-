@@ -14,9 +14,8 @@ const COACH_NAME = 'Coach Oswald';
 /* Disponibilités hebdomadaires (créneaux proposés au client) */
 /* Créneaux de 30 min, de 07:00 à 14:00 (dernier départ 13:30) */
 const ALL_SLOTS = Array.from({ length: 14 }, (_, i) => `${String(7 + Math.floor(i / 2)).padStart(2, '0')}:${i % 2 ? '30' : '00'}`);
-const DISPONIBILITES = [
-  { jour: 'Lundi au dimanche', creneaux: ['07:00 – 14:00 (créneaux de 30 min)'] },
-];
+const DISPONIBILITES = ['Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi', 'Dimanche']
+  .map((jour) => ({ jour, creneaux: ALL_SLOTS }));
 
 /* Mode unique : live distanciel */
 const MODE_LABEL = 'Live distanciel';

@@ -33,6 +33,7 @@
 - ✅ Agenda & RDV : créneaux de 30 min de 07:00 à 14:00, du lundi au dimanche
 - ✅ Agenda & RDV : séance découverte retirée ; le formulaire propose les deux offres (13 semaines · 15 min / jour, 26 semaines · 30 min 3 fois / semaine)
 - ✅ Pages Offres et Audit : rythme de l'offre 13 semaines passé à « tous les jours »
+- ✅ Agenda & RDV : créneaux habituels affichés jour par jour (lundi → dimanche, 07:00 à 13:30)
 
 ---
 
