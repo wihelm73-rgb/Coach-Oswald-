@@ -4,10 +4,35 @@
 
 | Métrique | Valeur |
 |----------|--------|
-| **Sessions** | 7 |
-| **Temps Total Passé** | ~440-490 min (~7h20-8h10) |
-| **Tokens Utilisés (cumul)** | ~780,000 (estimation) |
-| **Coût Total (cumul)** | **~€12.10** (estimation) |
+| **Sessions** | 8 |
+| **Temps Total Passé** | ~460-510 min (~7h40-8h30) |
+| **Tokens Utilisés (cumul)** | ~840,000 (estimation) |
+| **Coût Total (cumul)** | **~€12.70** (estimation) |
+
+---
+
+# 🗓️ Session 8 — 2026-12-10
+
+## 📊 Session Overview
+
+| Métrique | Valeur |
+|----------|--------|
+| **Date** | 2026-12-10 |
+| **Durée** | ~20 min (estimation) |
+| **Tokens Utilisés** | ~60,000 (estimation) |
+
+## 💵 Coûts Financiers
+
+| Élément | Coût |
+|--------|------|
+| **Coût Total Session** | **~€0.60** (estimation) |
+
+## ✅ Ce qui a été réalisé
+
+- ✅ Agenda & RDV : mode unique « Live distanciel » (Présentiel / Visio retirés)
+- ✅ Agenda & RDV : créneaux de 30 min de 07:00 à 14:00, du lundi au dimanche
+- ✅ Agenda & RDV : séance découverte retirée ; le formulaire propose les deux offres (13 semaines · 15 min / jour, 26 semaines · 30 min 3 fois / semaine)
+- ✅ Pages Offres et Audit : rythme de l'offre 13 semaines passé à « tous les jours »
 
 ---
 
@@ -278,4 +303,4 @@
 
 ---
 
-**Dernière mise à jour**: 2026-11-27 · Session 7 · ~10 min · ~€0.20 (est.) · Retrait de la tarification annuelle
+**Dernière mise à jour**: 2026-12-10 · Session 8 · ~20 min · ~€0.60 (est.) · Agenda en live distanciel et deux offres

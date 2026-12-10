@@ -12,22 +12,19 @@ const WHATSAPP_NUMBER = ''; // ← même numéro que la Messagerie, ex : "336123
 const COACH_NAME = 'Coach Oswald';
 
 /* Disponibilités hebdomadaires (créneaux proposés au client) */
+/* Créneaux de 30 min, de 07:00 à 14:00 (dernier départ 13:30) */
+const ALL_SLOTS = Array.from({ length: 14 }, (_, i) => `${String(7 + Math.floor(i / 2)).padStart(2, '0')}:${i % 2 ? '30' : '00'}`);
 const DISPONIBILITES = [
-  { jour: 'Lundi', creneaux: ['09:00', '10:00', '11:00', '17:00', '18:00', '19:00'] },
-  { jour: 'Mardi', creneaux: ['09:00', '10:00', '18:00', '19:00'] },
-  { jour: 'Mercredi', creneaux: ['09:00', '10:00', '11:00', '14:00', '15:00'] },
-  { jour: 'Jeudi', creneaux: ['09:00', '10:00', '18:00', '19:00'] },
-  { jour: 'Vendredi', creneaux: ['09:00', '10:00', '11:00', '17:00', '18:00'] },
-  { jour: 'Samedi', creneaux: ['09:00', '10:00', '11:00'] },
+  { jour: 'Lundi au dimanche', creneaux: ['07:00 – 14:00 (créneaux de 30 min)'] },
 ];
-const ALL_SLOTS = ['08:00', '09:00', '10:00', '11:00', '12:00', '14:00', '15:00', '16:00', '17:00', '18:00', '19:00', '20:00'];
+
+/* Mode unique : live distanciel */
+const MODE_LABEL = 'Live distanciel';
 
 /* Types de rendez-vous (durée en minutes) */
 const TYPES_RDV = [
-  { id: 'decouverte', label: 'Séance découverte (offerte)', duree: 45 },
-  { id: 'individuel', label: 'Séance individuelle', duree: 60 },
-  { id: 'visio', label: 'Coaching en visio', duree: 60 },
-  { id: 'bilan', label: 'Bilan / suivi', duree: 30 },
+  { id: 'elite-rituels', label: '13 semaines · 15 minutes / jour', duree: 15 },
+  { id: 'clarte-endurance', label: '26 semaines · 30 minutes 3 fois / semaine', duree: 30 },
 ];
 
 const LS_RDV = 'oswald_rdv';
@@ -36,7 +33,14 @@ const saveLS = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } c
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
 
 const pad = (n) => String(n).padStart(2, '0');
-const typeById = (id) => TYPES_RDV.find((t) => t.id === id) || TYPES_RDV[0];
+/* Types retirés de la liste, conservés pour afficher correctement les anciens RDV */
+const TYPES_ARCHIVES = [
+  { id: 'decouverte', label: 'Séance découverte (offerte)', duree: 45 },
+  { id: 'individuel', label: 'Séance individuelle', duree: 60 },
+  { id: 'visio', label: 'Coaching en visio', duree: 60 },
+  { id: 'bilan', label: 'Bilan / suivi', duree: 30 },
+];
+const typeById = (id) => [...TYPES_RDV, ...TYPES_ARCHIVES].find((t) => t.id === id) || TYPES_RDV[0];
 
 /* Date/heure de début + fin (objets Date locaux) */
 const rdvDates = (rdv) => {
@@ -49,6 +53,9 @@ const fmtICS = (d) =>
 const fmtFrDate = (d) =>
   d.toLocaleDateString('fr-FR', { weekday: 'long', day: '2-digit', month: 'long', year: 'numeric' });
 
+/* Libellé du mode (les anciens RDV présentiel/visio restent lisibles) */
+const modeLabel = (m) => (m === 'presentiel' ? 'Présentiel' : m === 'visio' ? 'Visio' : MODE_LABEL);
+
 const STATUS = {
   demande: { label: 'Demandé', cls: 'st-demande' },
   confirme: { label: 'Confirmé', cls: 'st-confirme' },
@@ -58,7 +65,7 @@ const STATUS = {
 export default function AgendaPage() {
   const [rdvs, setRdvs] = useState(() => loadLS(LS_RDV, []));
   const todayStr = new Date().toISOString().slice(0, 10);
-  const [form, setForm] = useState({ type: 'decouverte', date: todayStr, time: '09:00', mode: 'presentiel', note: '' });
+  const [form, setForm] = useState({ type: 'elite-rituels', date: todayStr, time: '07:00', mode: 'live', note: '' });
 
   const persist = (next) => { setRdvs(next); saveLS(LS_RDV, next); };
 
@@ -84,7 +91,7 @@ export default function AgendaPage() {
       action: 'TEMPLATE',
       text: buildTitle(rdv),
       dates: `${fmtICS(start)}/${fmtICS(end)}`,
-      details: `Mode : ${rdv.mode === 'visio' ? 'Visioconférence' : 'Présentiel'}${rdv.note ? `\nNote : ${rdv.note}` : ''}`,
+      details: `Mode : ${modeLabel(rdv.mode)}${rdv.note ? `\nNote : ${rdv.note}` : ''}`,
     });
     return `https://calendar.google.com/calendar/render?${params.toString()}`;
   };
@@ -96,7 +103,7 @@ export default function AgendaPage() {
       `UID:${rdv.id}@coach-oswald`, `DTSTAMP:${fmtICS(new Date())}`,
       `DTSTART:${fmtICS(start)}`, `DTEND:${fmtICS(end)}`,
       `SUMMARY:${buildTitle(rdv)}`,
-      `DESCRIPTION:Mode ${rdv.mode === 'visio' ? 'Visioconférence' : 'Présentiel'}${rdv.note ? ' - ' + rdv.note : ''}`,
+      `DESCRIPTION:Mode ${modeLabel(rdv.mode)}${rdv.note ? ' - ' + rdv.note : ''}`,
       'BEGIN:VALARM', 'TRIGGER:-PT1H', 'ACTION:DISPLAY', 'DESCRIPTION:Rappel séance', 'END:VALARM',
       'BEGIN:VALARM', 'TRIGGER:-P1D', 'ACTION:DISPLAY', 'DESCRIPTION:Rappel séance demain', 'END:VALARM',
       'END:VEVENT', 'END:VCALENDAR',
@@ -112,7 +119,7 @@ export default function AgendaPage() {
   const confirmWhatsApp = (rdv) => {
     if (!WHATSAPP_NUMBER) return;
     const { start } = rdvDates(rdv);
-    const text = `Bonjour ${COACH_NAME} 👋, je souhaite confirmer un rendez-vous : ${typeById(rdv.type).label}, le ${fmtFrDate(start)} à ${rdv.time} (${rdv.mode === 'visio' ? 'visio' : 'présentiel'}).`;
+    const text = `Bonjour ${COACH_NAME} 👋, je souhaite confirmer un rendez-vous : ${typeById(rdv.type).label}, le ${fmtFrDate(start)} à ${rdv.time} (${modeLabel(rdv.mode).toLowerCase()}).`;
     window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
   };
 
@@ -129,10 +136,10 @@ export default function AgendaPage() {
           <h3><FaCalendarPlus /> Demander un rendez-vous</h3>
           <form onSubmit={addRdv}>
             <label className="field">
-              <span>Type de séance</span>
+              <span>Offre</span>
               <select value={form.type} onChange={(e) => setForm({ ...form, type: e.target.value })}>
                 {TYPES_RDV.map((t) => (
-                  <option key={t.id} value={t.id}>{t.label} · {t.duree} min</option>
+                  <option key={t.id} value={t.id}>{t.label}</option>
                 ))}
               </select>
             </label>
@@ -153,11 +160,8 @@ export default function AgendaPage() {
             <div className="field">
               <span>Mode</span>
               <div className="mode-toggle">
-                <button type="button" className={form.mode === 'presentiel' ? 'active' : ''} onClick={() => setForm({ ...form, mode: 'presentiel' })}>
-                  <FaMapMarkerAlt /> Présentiel
-                </button>
-                <button type="button" className={form.mode === 'visio' ? 'active' : ''} onClick={() => setForm({ ...form, mode: 'visio' })}>
-                  <FaVideo /> Visio
+                <button type="button" className="active" disabled>
+                  <FaVideo /> {MODE_LABEL}
                 </button>
               </div>
             </div>
@@ -233,7 +237,7 @@ function RdvCard({ rdv, past, onStatus, onRemove, google, ics, whatsapp, waReady
         </div>
         <div className="rdv-meta">
           <span><FaClock /> {rdv.time} · {t.duree} min</span>
-          <span>{rdv.mode === 'visio' ? <><FaVideo /> Visio</> : <><FaMapMarkerAlt /> Présentiel</>}</span>
+          <span>{rdv.mode === 'presentiel' ? <FaMapMarkerAlt /> : <FaVideo />} {modeLabel(rdv.mode)}</span>
         </div>
         {rdv.note && <p className="rdv-note">📝 {rdv.note}</p>}
         <div className="rdv-actions">

@@ -21,7 +21,7 @@ const DEFIS = [
 ];
 
 const PROTOCOLES = [
-  { id: 'elite-rituels', label: 'Protocole Élite Rituels', detail: 'Format flash de 15 min | 5 fois par semaine' },
+  { id: 'elite-rituels', label: 'Protocole Élite Rituels', detail: 'Format flash de 15 min | tous les jours' },
   { id: 'clarte-endurance', label: 'Protocole Clarté & Endurance', detail: 'Format de fond de 30 min | 3 fois par semaine' },
 ];
 

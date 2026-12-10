@@ -153,3 +153,4 @@
   .agenda-layout { grid-template-columns: 1fr; }
   .agenda-form-card { position: static; }
 }
+.mode-toggle button:disabled { cursor: default; opacity: 1; }
