@@ -24,6 +24,7 @@
 - ✅ Messagerie : WhatsApp relié au 06 88 74 74 12
 - ✅ Messagerie : demande de visio de 30 min entre 14h00 et 16h00 (Google Meet ou WhatsApp), fichier calendrier
 - ✅ Messagerie : réponses automatiques sans aucun prix
+- ✅ Messagerie : fusion dans la branche principale pour mise en ligne
 
 ---
 
