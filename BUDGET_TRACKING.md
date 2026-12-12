@@ -4,10 +4,25 @@
 
 | Métrique | Valeur |
 |----------|--------|
-| **Sessions** | 10 |
-| **Temps Total Passé** | ~510-560 min (~8h30-9h20) |
-| **Tokens Utilisés (cumul)** | ~1,050,000 (estimation) |
-| **Coût Total (cumul)** | **~€14.80** (estimation) |
+| **Sessions** | 11 |
+| **Temps Total Passé** | ~530-580 min (~8h50-9h40) |
+| **Tokens Utilisés (cumul)** | ~1,200,000 (estimation) |
+| **Coût Total (cumul)** | **~€16.30** (estimation) |
+
+---
+
+# 🗓️ Session 11 — 2026-12-13
+
+| Métrique | Valeur |
+|----------|--------|
+| **Durée** | ~20 min (estimation) |
+| **Tokens Utilisés** | ~150,000 (estimation) |
+| **Coût Total Session** | **~€1.50** (estimation) |
+
+## ✅ Ce qui a été réalisé
+
+- ✅ Report des réservations Calendly de test vers Supabase
+- ✅ Descriptif détaillé du travail en PDF, avec test des 11 pages de l'application
 
 ---
 
@@ -336,4 +351,4 @@
 
 ---
 
-**Dernière mise à jour**: 2026-12-12 · Session 10 · ~30 min · ~€1.50 (est.) · Réservation Calendly et CGV/S
+**Dernière mise à jour**: 2026-12-13 · Session 11 · ~20 min · ~€1.50 (est.) · Descriptif PDF et tests
