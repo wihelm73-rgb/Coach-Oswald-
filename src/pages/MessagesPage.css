@@ -135,3 +135,25 @@
   border-radius: 4px;
   font-size: 12px;
 }
+
+/* ---- Visio et réponses automatiques ---- */
+a.btn { text-decoration: none; }
+.visio-box { margin-bottom: 24px; scroll-margin-top: 16px; }
+.visio-or { margin: 12px 0; font-size: 13px; }
+.visio-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; }
+.visio-fields label { display: flex; flex-direction: column; gap: 6px; font-size: 13px; }
+.visio-fields input, .visio-fields select {
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  color: var(--light-text);
+  border-radius: 8px;
+  padding: 10px;
+  font-size: 16px;
+  color-scheme: dark;
+}
+.visio-box .composer-actions { gap: 10px; flex-wrap: wrap; }
+.exchange-item { display: flex; flex-direction: column; gap: 8px; margin-bottom: 16px; align-items: flex-start; }
+.bubble { padding: 10px 14px; border-radius: 12px; font-size: 14px; max-width: 90%; }
+.bubble.me { align-self: flex-end; background: rgba(37, 211, 102, 0.18); }
+.bubble.auto { background: rgba(212, 175, 55, 0.12); }
+.bubble.auto strong { display: block; color: var(--primary-gold); font-size: 11px; margin-bottom: 4px; }
