@@ -14,7 +14,7 @@ const LEGAL = {
   email: 'coach.oswald@yahoo.com',
   telephone: '06 88 74 74 12',
   assurance: 'AXA — contrat RC Pro n° 0000011180888904',
-  dateMaj: '23 novembre 2026',
+  dateMaj: '12 décembre 2026',
 };
 
 const isTodo = (v) => typeof v === 'string' && v.toLowerCase().startsWith('à compléter');
@@ -30,13 +30,15 @@ const ARTICLES = [
       <>
         <p>Le présent site et les prestations de coaching sont édités et fournis par :</p>
         <ul className="legal-list">
-          <li>Raison sociale : <Val>{LEGAL.raisonSociale}</Val></li>
+          <li>Nom commercial : <Val>{LEGAL.raisonSociale}</Val></li>
+          <li>Exploitant et directeur de la publication : <strong>Oswald Amah, entrepreneur individuel (EI)</strong></li>
           <li>Statut juridique : <Val>{LEGAL.statut}</Val></li>
           <li>SIRET : <Val>{LEGAL.siret}</Val></li>
           <li>Adresse : <Val>{LEGAL.adresse}</Val></li>
           <li>E-mail : <Val>{LEGAL.email}</Val></li>
           <li>Téléphone : <Val>{LEGAL.telephone}</Val></li>
           <li>Assurance responsabilité civile professionnelle : <Val>{LEGAL.assurance}</Val></li>
+          <li>Hébergeur : <strong>OVH SAS, 2 rue Kellermann, 59100 Roubaix, France — téléphone 1007</strong></li>
         </ul>
         <p>Ci-après désigné « le Coach » ou « le Prestataire ».</p>
       </>
@@ -74,11 +76,19 @@ const ARTICLES = [
     id: 'commande',
     title: 'Article 3 — Commande et inscription',
     content: (
-      <p>
-        La commande est confirmée après validation par le Client de l'offre choisie et, le cas échéant, du
-        paiement correspondant. Le Client garantit l'exactitude des informations communiquées lors de son
-        inscription. Le Coach se réserve le droit de refuser une demande pour motif légitime.
-      </p>
+      <>
+        <p>
+          La commande est confirmée après validation par le Client de l'offre choisie et, le cas échéant, du
+          paiement correspondant. Le Client garantit l'exactitude des informations communiquées lors de son
+          inscription. Le Coach se réserve le droit de refuser une demande pour motif légitime.
+        </p>
+        <p>
+          Une visio d'information de 30 minutes peut être réservée en ligne (service Calendly) ou demandée par
+          WhatsApp. Elle se tient sur Google Meet ou en appel vidéo WhatsApp. La confirmation d'une
+          réservation en ligne et le lien de connexion sont envoyés par e-mail. La réservation de cette visio
+          ne constitue pas une commande et n'emporte aucune obligation d'achat.
+        </p>
+      </>
     ),
   },
   {
@@ -107,6 +117,13 @@ const ARTICLES = [
           ou lorsqu'il s'agit de séances à date convenue, le droit de rétractation peut ne pas s'appliquer dans
           les conditions prévues par la loi.
         </p>
+        <p>
+          Pour se rétracter, le Client envoie une déclaration claire par e-mail ou par courrier aux
+          coordonnées des mentions légales. Il peut utiliser ce modèle : « À l'attention de Coach Oswald
+          (Oswald Amah, EI), {LEGAL.adresse}, {LEGAL.email} : je vous notifie ma rétractation du contrat
+          portant sur la prestation suivante : … — commandée le : … — nom du Client : … — adresse : … —
+          signature (si envoi sur papier) — date : … ».
+        </p>
       </>
     ),
   },
@@ -116,7 +133,7 @@ const ARTICLES = [
     content: (
       <>
         <p>
-          Les séances sont planifiées d'un commun accord. Toute annulation ou report par le Client doit être
+          Les séances se déroulent en direct à distance et sont planifiées d'un commun accord. Toute annulation ou report par le Client doit être
           signalé au moins <strong>24 heures</strong> à l'avance. Passé ce délai, la séance pourra être
           considérée comme due.
         </p>
@@ -185,13 +202,27 @@ const ARTICLES = [
     content: (
       <>
         <p>
-          Les données personnelles collectées sont utilisées uniquement pour la gestion de la relation
-          contractuelle et le suivi des prestations. Elles ne sont ni cédées ni vendues à des tiers.
+          Le responsable du traitement est le Coach. Les données collectées (identité, coordonnées,
+          entreprise, fonction, objet du rendez-vous, échanges, suivi des prestations et règlements) servent à
+          organiser les rendez-vous, à gérer la relation contractuelle et le suivi des prestations, et à
+          remplir les obligations comptables. Elles reposent sur les mesures précontractuelles et le contrat,
+          sur les obligations légales et, pour la prospection professionnelle, sur l'intérêt légitime du Coach.
+        </p>
+        <p>
+          Elles ne sont ni vendues ni cédées. Elles sont accessibles au Coach et, pour les seuls besoins du
+          service, à ses prestataires techniques : Calendly (réservation), Google (agenda et visio), WhatsApp
+          (messagerie), Supabase (base de données, région de Paris) et OVH (hébergement du site). Certains
+          peuvent traiter des données hors de l'Union européenne, avec les garanties prévues par le RGPD.
+        </p>
+        <p>
+          Les données des prospects sont conservées 3 ans au plus à compter du dernier contact, celles des
+          clients pendant la relation contractuelle puis 3 ans, et les pièces comptables 10 ans.
         </p>
         <p>
           Conformément au Règlement Général sur la Protection des Données (RGPD) et à la loi « Informatique et
-          Libertés », le Client dispose d'un droit d'accès, de rectification, d'effacement et d'opposition sur
-          ses données, qu'il peut exercer en contactant le Coach à l'adresse <Val>{LEGAL.email}</Val>.
+          Libertés », toute personne concernée dispose d'un droit d'accès, de rectification, d'effacement, de
+          limitation, de portabilité et d'opposition, qu'elle peut exercer en contactant le Coach à l'adresse{' '}
+          <Val>{LEGAL.email}</Val>. Elle peut aussi adresser une réclamation à la CNIL (www.cnil.fr).
         </p>
       </>
     ),

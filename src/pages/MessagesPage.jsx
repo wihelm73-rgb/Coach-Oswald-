@@ -11,7 +11,7 @@ import './MessagesPage.css';
  * ===================================================================== */
 const CONTACT = {
   whatsappNumber: '33688747412', // 06 88 74 74 12
-  bookingUrl: '', // ← lien de la page de réservation Google Agenda (30 min, 14h-16h, avec Google Meet)
+  bookingUrl: 'https://calendly.com/coach-oswald/visio-30-minutes-coach-oswald', // Calendly : 30 min, 14h-16h, Google Meet
   coachName: 'Coach Oswald',
 };
 
@@ -179,7 +179,7 @@ export default function MessagesPage() {
         {CONTACT.bookingUrl && (
           <>
             <a className="btn btn-meet" href={CONTACT.bookingUrl} target="_blank" rel="noopener noreferrer">
-              <FaVideo /> Réserver en ligne sur Google Meet <FaExternalLinkAlt className="ext" />
+              <FaVideo /> Choisir mon créneau (visio Google Meet) <FaExternalLinkAlt className="ext" />
             </a>
             <p className="muted visio-or">Confirmation et lien envoyés par e-mail. Ou demandez un créneau par WhatsApp :</p>
           </>

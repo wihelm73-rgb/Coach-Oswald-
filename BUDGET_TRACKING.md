@@ -4,10 +4,25 @@
 
 | Métrique | Valeur |
 |----------|--------|
-| **Sessions** | 9 |
-| **Temps Total Passé** | ~480-530 min (~8h-8h50) |
-| **Tokens Utilisés (cumul)** | ~900,000 (estimation) |
-| **Coût Total (cumul)** | **~€13.30** (estimation) |
+| **Sessions** | 10 |
+| **Temps Total Passé** | ~510-560 min (~8h30-9h20) |
+| **Tokens Utilisés (cumul)** | ~1,050,000 (estimation) |
+| **Coût Total (cumul)** | **~€14.80** (estimation) |
+
+---
+
+# 🗓️ Session 10 — 2026-12-12
+
+| Métrique | Valeur |
+|----------|--------|
+| **Durée** | ~30 min (estimation) |
+| **Tokens Utilisés** | ~150,000 (estimation) |
+| **Coût Total Session** | **~€1.50** (estimation) |
+
+## ✅ Ce qui a été réalisé
+
+- ✅ Messagerie : lien de réservation Calendly (30 min, 14h-16h)
+- ✅ CGV/S : visio en ligne, données personnelles et prestataires, éditeur, hébergeur, modèle de rétractation
 
 ---
 
@@ -321,4 +336,4 @@
 
 ---
 
-**Dernière mise à jour**: 2026-12-12 · Session 9 · ~20 min · ~€0.60 (est.) · Messagerie WhatsApp et visio
+**Dernière mise à jour**: 2026-12-12 · Session 10 · ~30 min · ~€1.50 (est.) · Réservation Calendly et CGV/S
