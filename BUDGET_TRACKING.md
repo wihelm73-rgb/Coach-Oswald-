@@ -4,10 +4,26 @@
 
 | Métrique | Valeur |
 |----------|--------|
-| **Sessions** | 8 |
-| **Temps Total Passé** | ~460-510 min (~7h40-8h30) |
-| **Tokens Utilisés (cumul)** | ~840,000 (estimation) |
-| **Coût Total (cumul)** | **~€12.70** (estimation) |
+| **Sessions** | 9 |
+| **Temps Total Passé** | ~480-530 min (~8h-8h50) |
+| **Tokens Utilisés (cumul)** | ~900,000 (estimation) |
+| **Coût Total (cumul)** | **~€13.30** (estimation) |
+
+---
+
+# 🗓️ Session 9 — 2026-12-12
+
+| Métrique | Valeur |
+|----------|--------|
+| **Durée** | ~20 min (estimation) |
+| **Tokens Utilisés** | ~60,000 (estimation) |
+| **Coût Total Session** | **~€0.60** (estimation) |
+
+## ✅ Ce qui a été réalisé
+
+- ✅ Messagerie : WhatsApp relié au 06 88 74 74 12
+- ✅ Messagerie : demande de visio de 30 min entre 14h00 et 16h00 (Google Meet ou WhatsApp), fichier calendrier
+- ✅ Messagerie : réponses automatiques sans aucun prix
 
 ---
 
@@ -304,4 +320,4 @@
 
 ---
 
-**Dernière mise à jour**: 2026-12-10 · Session 8 · ~20 min · ~€0.60 (est.) · Agenda en live distanciel et deux offres
+**Dernière mise à jour**: 2026-12-12 · Session 9 · ~20 min · ~€0.60 (est.) · Messagerie WhatsApp et visio
