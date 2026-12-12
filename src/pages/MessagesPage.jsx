@@ -11,12 +11,12 @@ import './MessagesPage.css';
  * ===================================================================== */
 const CONTACT = {
   whatsappNumber: '33688747412', // 06 88 74 74 12
-  bookingUrl: 'https://calendly.com/coach-oswald/visio-30-minutes-coach-oswald', // Calendly : 30 min, 14h-16h, Google Meet
+  bookingUrl: 'https://calendly.com/coach-oswald/visio-30-minutes-coach-oswald', // Calendly : 30 min, lun-ven 14h-19h, Google Meet
   coachName: 'Coach Oswald',
 };
 
-/* Demandes de visio : 30 minutes, entre 14h00 et 16h00 (heure de Paris) */
-const VISIO_SLOTS = ['14:00', '14:30', '15:00', '15:30'];
+/* Demandes de visio : 30 minutes, du lundi au vendredi entre 14h00 et 19h00 (heure de Paris) */
+const VISIO_SLOTS = ['14:00', '14:30', '15:00', '15:30', '16:00', '16:30', '17:00', '17:30', '18:00', '18:30'];
 const VISIO_CHANNELS = ['Google Meet', 'Appel vidéo WhatsApp'];
 
 /* Messages rapides pré-remplis */
@@ -32,7 +32,7 @@ const QUICK_MESSAGES = [
 const AUTO_REPLIES = [
   {
     test: /\b(prix|tarif|cout|combien(?! de (temps|seances|semaines|fois|minutes))|budget|paiement|payer|devis)/,
-    reply: "Merci pour votre question. Le tarif est présenté par Coach Oswald en personne, pendant la visio de 30 minutes, après avoir compris votre besoin. Vous pouvez demander votre créneau juste au-dessus (14h00 - 16h00).",
+    reply: "Merci pour votre question. Le tarif est présenté par Coach Oswald en personne, pendant la visio de 30 minutes, après avoir compris votre besoin. Vous pouvez demander votre créneau juste au-dessus (lundi au vendredi, 14h00 - 19h00).",
   },
   {
     test: /\b(douleur|blessure|blesse|maladie|medecin|cardiaque|tension|operation|enceinte|grossesse)/,
@@ -40,7 +40,7 @@ const AUTO_REPLIES = [
   },
   {
     test: /\b(visio|rendez|rdv|appel|creneau|disponib|meet)/,
-    reply: "Avec plaisir. La visio dure 30 minutes, entre 14h00 et 16h00, sur Google Meet ou en appel vidéo WhatsApp. Choisissez votre créneau dans « Réserver ma visio » ci-dessus.",
+    reply: "Avec plaisir. La visio dure 30 minutes, du lundi au vendredi entre 14h00 et 19h00, sur Google Meet ou en appel vidéo WhatsApp. Choisissez votre créneau dans « Réserver ma visio » ci-dessus.",
   },
   {
     test: /\b(programme|offre|protocole|information|seance|semaine|duree)/,
@@ -48,7 +48,7 @@ const AUTO_REPLIES = [
   },
   {
     test: /\b(horaire|heure|quand|matin|week)/,
-    reply: "Les séances de coaching ont lieu entre 7h00 et 14h00, du lundi au dimanche. Les visios d'information se prennent entre 14h00 et 16h00.",
+    reply: "Les séances de coaching ont lieu entre 7h00 et 14h00, du lundi au dimanche. Les visios d'information se prennent du lundi au vendredi entre 14h00 et 19h00.",
   },
   {
     test: /\b(materiel|equipement|salle|lieu|distance|domicile)/,
@@ -111,7 +111,8 @@ export default function MessagesPage() {
   const tomorrow = new Date();
   tomorrow.setDate(tomorrow.getDate() + 1);
   const minDay = toIsoDay(tomorrow);
-  const dayOk = day >= minDay;
+  // Visios du lundi au vendredi uniquement
+  const dayOk = day >= minDay && ![0, 6].includes(new Date(`${day}T12:00:00`).getDay());
 
   const ask = () => {
     const text = message.trim();
@@ -166,7 +167,7 @@ export default function MessagesPage() {
         <div className="channel-card meet">
           <div className="channel-icon"><SiGooglemeet /></div>
           <h3>Visio 30 minutes</h3>
-          <p className="muted">Google Meet ou WhatsApp, entre 14h00 et 16h00.</p>
+          <p className="muted">Google Meet ou WhatsApp, du lundi au vendredi de 14h00 à 19h00.</p>
           <a className="btn btn-meet" href="#reserver-visio">
             <FaVideo /> Réserver ma visio
           </a>
