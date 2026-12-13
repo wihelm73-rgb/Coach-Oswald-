@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { FaPrint, FaExclamationTriangle, FaFileContract } from 'react-icons/fa';
 import SignatureCgv from '../components/SignatureCgv';
+import RetractationCgv from '../components/RetractationCgv';
 import './CgvPage.css';
 
 /* =====================================================================
@@ -16,6 +17,8 @@ const LEGAL = {
   telephone: '06 88 74 74 12',
   assurance: 'AXA — contrat RC Pro n° 0000011180888904',
   dateMaj: '13 décembre 2026',
+  // Obligatoire pour les clients particuliers (nom, adresse postale, site) : à remplir après adhésion.
+  mediateur: 'À compléter : médiateur de la consommation (nom, adresse postale, site internet)',
 };
 
 const isTodo = (v) => typeof v === 'string' && v.toLowerCase().startsWith('à compléter');
@@ -85,7 +88,11 @@ const ARTICLES = [
       <>
         <p>
           La commande est confirmée après validation par le Client de l'offre choisie et, le cas échéant, du
-          paiement correspondant. Le Client garantit l'exactitude des informations communiquées lors de son
+          paiement correspondant. La validation en ligne suit ces étapes, en français : choix de l'offre et
+          saisie des informations, acceptation des conditions, signature personnelle, récapitulatif (où le
+          Client peut corriger toute erreur), puis validation. Un accusé de réception portant une référence est
+          affiché et un exemplaire est adressé par e-mail. Le Coach archive cet exemplaire pendant dix ans
+          lorsque le contrat atteint 120 € ; le Client peut y accéder sur simple demande. Le Client garantit l'exactitude des informations communiquées lors de son
           inscription. Le Coach se réserve le droit de refuser une demande pour motif légitime.
         </p>
         <p>
@@ -132,7 +139,8 @@ const ARTICLES = [
           les conditions prévues par la loi.
         </p>
         <p>
-          Pour se rétracter, le Client envoie une déclaration claire par e-mail ou par courrier aux
+          Pour un contrat conclu en ligne, le Client peut se rétracter gratuitement avec le bouton « Renoncer
+          au contrat ici » situé en bas de cette page. Il peut aussi envoyer une déclaration claire par e-mail ou par courrier aux
           coordonnées des mentions légales. Il peut utiliser ce modèle : « À l'attention de Coach Oswald
           (Oswald Amah, EI), {LEGAL.adresse}, {LEGAL.email} : je vous notifie ma rétractation du contrat
           portant sur la prestation suivante : … — commandée le : … — nom du Client : … — adresse : … —
@@ -225,7 +233,7 @@ const ARTICLES = [
         <p>
           Elles ne sont ni vendues ni cédées. Elles sont accessibles au Coach et, pour les seuls besoins du
           service, à ses prestataires techniques : Calendly (réservation), Google (agenda et visio), WhatsApp
-          (messagerie), Supabase (base de données, région de Paris) et OVH (hébergement du site). Certains
+          (messagerie), Supabase (base de données, région de Paris), Brevo (envoi des exemplaires par e-mail) et OVH (hébergement du site). Certains
           peuvent traiter des données hors de l'Union européenne, avec les garanties prévues par le RGPD.
         </p>
         <p>
@@ -264,7 +272,7 @@ const ARTICLES = [
       <p>
         Toute réclamation peut être adressée au Coach à l'adresse <Val>{LEGAL.email}</Val>. Conformément à la
         réglementation, le Client consommateur peut recourir gratuitement à un médiateur de la consommation en
-        vue de la résolution amiable d'un éventuel litige.
+        vue de la résolution amiable d'un éventuel litige. Médiateur désigné : <Val>{LEGAL.mediateur}</Val>.
       </p>
     ),
   },
@@ -315,6 +323,11 @@ export default function CgvPage() {
                 Choix de l'offre et signature
               </button>
             </li>
+            <li>
+              <button className={active === 'renonciation' ? 'active' : ''} onClick={() => goTo('renonciation')}>
+                Renoncer au contrat
+              </button>
+            </li>
           </ul>
           <button className="btn-print" onClick={() => window.print()}>
             <FaPrint /> Imprimer / PDF
@@ -339,7 +352,8 @@ export default function CgvPage() {
             </section>
           ))}
 
-          <SignatureCgv version={LEGAL.dateMaj} coachEmail={LEGAL.email} />
+          <SignatureCgv version={LEGAL.dateMaj} />
+          <RetractationCgv coachEmail={LEGAL.email} />
 
           <footer className="cgv-footer">
             <p>© {new Date().getFullYear()} {LEGAL.raisonSociale} — Tous droits réservés.</p>

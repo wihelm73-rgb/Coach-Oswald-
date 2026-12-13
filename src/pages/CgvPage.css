@@ -148,10 +148,10 @@
   border: 1px solid rgba(212, 175, 55, 0.25); border-radius: 10px; padding: 12px 14px;
 }
 .offres-choix label.coche { border-color: var(--primary-orange); background: rgba(255, 107, 53, 0.12); }
-.cgv-signature input[type='checkbox'] { width: 24px; height: 24px; flex-shrink: 0; accent-color: #FF6B35; }
+.cgv-signature input[type='checkbox'], .cgv-signature input[type='radio'] { width: 24px; height: 24px; flex-shrink: 0; accent-color: #FF6B35; }
 .signature-champs { display: flex; gap: 12px; flex-wrap: wrap; }
 .signature-champs label { flex: 1; min-width: 220px; display: flex; flex-direction: column; gap: 6px; font-size: 14px; }
-.signature-champs input {
+.signature-champs input, .mention input {
   background: rgba(0, 0, 0, 0.3); color: var(--light-text); font-size: 16px;
   border: 1px solid rgba(212, 175, 55, 0.3); border-radius: 8px; padding: 10px 12px;
 }
@@ -161,8 +161,23 @@
 .signature-actions { display: flex; gap: 10px; flex-wrap: wrap; }
 .btn-signer, .btn-effacer { border-radius: 8px; padding: 12px 18px; font-weight: bold; cursor: pointer; }
 .btn-signer { border: none; color: #000; background: linear-gradient(90deg, var(--primary-orange), var(--primary-copper)); }
+a.btn-signer { display: inline-block; text-decoration: none; }
 .btn-signer:disabled { opacity: 0.45; cursor: not-allowed; }
 .btn-effacer { background: none; color: var(--light-text); border: 1px solid rgba(212, 175, 55, 0.4); }
+.etape-choix { display: flex; flex-direction: column; gap: 14px; }
+.etape-choix[hidden] { display: none; }
+.signature-perso {
+  border: 2px solid var(--primary-gold); border-radius: 12px; padding: 16px;
+  display: flex; flex-direction: column; gap: 10px; align-items: flex-start; margin: 4px 0;
+}
+.signature-perso h4 { color: var(--primary-gold); margin: 0; font-size: 16px; }
+.signature-perso .mention { display: flex; flex-direction: column; gap: 6px; font-size: 14px; width: 100%; max-width: 320px; }
+.recap { display: flex; flex-direction: column; gap: 6px; margin: 0 0 14px; }
+.recap div { display: flex; flex-wrap: wrap; gap: 4px 14px; background: rgba(0, 0, 0, 0.2); border-radius: 6px; padding: 8px 12px; font-size: 14px; }
+.recap dt { flex: 0 0 210px; color: var(--primary-gold); }
+.recap dd { flex: 1; min-width: 180px; margin: 0; overflow-wrap: anywhere; }
+.accuse { border-left: 4px solid var(--primary-orange); padding-left: 12px; margin-bottom: 14px !important; }
+.cgv-signature > .signature-actions { margin-top: 12px; }
 @media print {
   .signature-actions, .signature-aide { display: none !important; }
 }

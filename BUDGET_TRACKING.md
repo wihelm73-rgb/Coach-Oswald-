@@ -6,8 +6,8 @@
 |----------|--------|
 | **Sessions** | 13 |
 | **Temps Total Passé** | ~595-645 min (~9h55-10h45) |
-| **Tokens Utilisés (cumul)** | ~1,750,000 (estimation) |
-| **Coût Total (cumul)** | **~€21.80** (estimation) |
+| **Tokens Utilisés (cumul)** | ~2,000,000 (estimation) |
+| **Coût Total (cumul)** | **~€25.30** (estimation) |
 
 ---
 
@@ -386,4 +386,29 @@
 
 ---
 
-**Dernière mise à jour**: 2026-12-13 · Session 13 · ~20 min · ~€1.50 (est.) · Facturation sans tarifs
+# 🗓️ Session 14 — 2026-12-13
+
+## 📊 Session Overview
+
+| Métrique | Valeur |
+|----------|--------|
+| **Date** | 2026-12-13 |
+| **Durée** | ~45 min (estimation) |
+| **Tokens Utilisés** | ~250,000 (estimation) |
+
+## 💵 Coûts Financiers
+
+| Élément | Coût |
+|--------|------|
+| **Coût Total Session** | **~€3.50** (estimation) |
+
+## ✅ Ce qui a été réalisé
+
+- Choix électroniques, récapitulatif, validation avec obligation de paiement et encadré « Signature personnelle »
+- Rétractation en ligne « Renoncer au contrat ici »
+- Agent d'envoi par e-mail et d'archivage (fonction Supabase écrite et testée en simulation, non déployée)
+- Vérification des textes officiels et dossier PDF destiné à un avocat
+
+---
+
+**Dernière mise à jour**: 2026-12-13 · Session 14 · ~45 min · ~€3.50 (est.) · Validation électronique et dossier juridique
