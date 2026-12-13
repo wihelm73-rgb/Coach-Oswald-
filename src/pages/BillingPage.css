@@ -66,18 +66,18 @@
 
 .recharge-title { color: var(--primary-gold); font-size: 15px; margin-bottom: 12px; }
 .pack-list { display: flex; flex-direction: column; gap: 10px; }
-.pack-btn {
-  display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: 12px;
+.pack-list { list-style: none; padding: 0; margin: 0; }
+.pack-item {
   background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(212, 175, 55, 0.25);
-  color: var(--light-text); padding: 12px 16px; border-radius: 10px; cursor: pointer;
-  transition: all 0.15s ease; text-align: left;
+  padding: 14px 16px; border-radius: 10px; font-weight: 600; font-size: 15px;
 }
-.pack-btn:hover { background: rgba(255, 107, 53, 0.12); border-color: var(--primary-orange); transform: translateX(3px); }
-.pack-name { font-weight: 600; font-size: 15px; }
-.pack-sub { font-size: 12px; color: #2ecc71; }
-.pack-price { font-size: 16px; font-weight: bold; color: var(--primary-gold); }
 
 /* ---- Factures ---- */
+.invoice-item {
+  background: rgba(0, 0, 0, 0.2); border: 1px solid rgba(212, 175, 55, 0.18);
+  border-radius: 10px; padding: 14px 16px;
+}
+.invoice-item ul { margin: 8px 0 0; padding-left: 18px; line-height: 1.9; }
 .invoice-list { display: flex; flex-direction: column; gap: 10px; }
 .invoice-row {
   display: grid; grid-template-columns: 1fr auto auto auto; align-items: center; gap: 14px;

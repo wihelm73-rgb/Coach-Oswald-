@@ -62,12 +62,12 @@ const ARTICLES = [
     content: (
       <>
         <p>
-          Les prestations proposées (séances individuelles, programmes personnalisés, accompagnement à distance,
-          suivi, etc.) ainsi que leurs tarifs sont décrits dans la rubrique « Offres » de l'application.
+          Les prestations proposées sont décrites dans la rubrique « Offres » de l'application.
         </p>
         <p>
-          Les prix sont indiqués en euros. Le Coach se réserve le droit de modifier ses tarifs à tout moment ;
-          les prestations sont facturées sur la base des tarifs en vigueur au moment de la commande.
+          Les prix sont indiqués en euros. Le tarif est communiqué au Client avant toute commande, puis
+          figure sur la facture qui lui est transmise directement par voie sécurisée. Les prestations sont
+          facturées sur la base du tarif en vigueur au moment de la commande.
         </p>
       </>
     ),
@@ -96,9 +96,9 @@ const ARTICLES = [
     title: 'Article 4 — Modalités de paiement',
     content: (
       <p>
-        Le règlement s'effectue selon les modalités indiquées lors de la commande (virement, carte bancaire,
-        ou tout autre moyen proposé). Sauf mention contraire, les prestations sont payables d'avance. Un
-        justificatif ou une facture est remis au Client sur demande.
+        Le règlement s'effectue par un lien sécurisé du Crédit Agricole. Sauf mention contraire, les
+        prestations sont payables d'avance. La facture est transmise directement au Client par voie
+        sécurisée.
       </p>
     ),
   },

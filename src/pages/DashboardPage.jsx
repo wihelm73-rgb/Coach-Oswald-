@@ -44,7 +44,7 @@ export default function DashboardPage() {
   /* Données agrégées (lecture seule) des autres modules */
   const sessions = loadLS('oswald_sessions', []);
   const rdvs = loadLS('oswald_rdv', []);
-  const billing = loadLS('oswald_billing', { forfait: { achetees: 0, consommees: 0 }, invoices: [] });
+  const billing = loadLS('oswald_billing', { forfait: { achetees: 0, consommees: 0 } });
 
   /* Réinitialisation hebdomadaire des habitudes */
   useEffect(() => {
@@ -96,9 +96,8 @@ export default function DashboardPage() {
     const evts = [];
     sessions.forEach((s) => evts.push({ date: s.date, icon: '🏋️', text: `Séance « ${s.programName} » terminée` }));
     rdvs.forEach((r) => evts.push({ date: `${r.date}T${r.time}:00`, icon: '📅', text: `RDV ${r.status === 'annule' ? 'annulé' : 'planifié'}` }));
-    (billing.invoices || []).filter((i) => i.statut === 'payee').forEach((i) => evts.push({ date: i.date, icon: '💳', text: `Paiement réglé — ${i.libelle}` }));
     return evts.sort((a, b) => new Date(b.date) - new Date(a.date)).slice(0, 6);
-  }, [sessions, rdvs, billing]);
+  }, [sessions, rdvs]);
 
   /* ---------- Mutations objectifs / habitudes ---------- */
   const adjustGoal = (id, delta) =>
@@ -229,7 +228,7 @@ export default function DashboardPage() {
         <section className="dash-panel wide">
           <h3><FaRegCalendarAlt /> Activité récente</h3>
           {activity.length === 0 ? (
-            <p className="muted empty">Vos dernières séances, RDV et paiements apparaîtront ici.</p>
+            <p className="muted empty">Vos dernières séances et RDV apparaîtront ici.</p>
           ) : (
             <ul className="activity">
               {activity.map((a, i) => (

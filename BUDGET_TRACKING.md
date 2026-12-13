@@ -4,10 +4,57 @@
 
 | Métrique | Valeur |
 |----------|--------|
-| **Sessions** | 10 |
-| **Temps Total Passé** | ~510-560 min (~8h30-9h20) |
-| **Tokens Utilisés (cumul)** | ~1,050,000 (estimation) |
-| **Coût Total (cumul)** | **~€14.80** (estimation) |
+| **Sessions** | 13 |
+| **Temps Total Passé** | ~595-645 min (~9h55-10h45) |
+| **Tokens Utilisés (cumul)** | ~1,750,000 (estimation) |
+| **Coût Total (cumul)** | **~€21.80** (estimation) |
+
+---
+
+# 🗓️ Session 13 — 2026-12-13
+
+| Métrique | Valeur |
+|----------|--------|
+| **Durée** | ~20 min (estimation) |
+| **Tokens Utilisés** | ~150,000 (estimation) |
+| **Coût Total Session** | **~€1.50** (estimation) |
+
+## ✅ Ce qui a été réalisé
+
+- ✅ Facturation : montants retirés, formules renommées, paiement par lien sécurisé Crédit Agricole (branche « facturation-sans-tarifs »)
+- ✅ CGV/S (articles 2 et 4) et tableau de bord alignés
+- ⏳ Mise en ligne et migration Supabase en attente de confirmation
+
+---
+
+# 🗓️ Session 12 — 2026-12-13
+
+| Métrique | Valeur |
+|----------|--------|
+| **Durée** | ~45 min (estimation) |
+| **Tokens Utilisés** | ~400,000 (estimation) |
+| **Coût Total Session** | **~€4.00** (estimation) |
+
+## ✅ Ce qui a été réalisé
+
+- ✅ Accès client par e-mail et code, blocable : code écrit et testé avec serveur simulé (branche « acces-client »)
+- ⏳ Migration Supabase à appliquer après confirmation
+- ✅ Analyse complète de l'application en PDF (29 points classés par priorité)
+
+---
+
+# 🗓️ Session 11 — 2026-12-13
+
+| Métrique | Valeur |
+|----------|--------|
+| **Durée** | ~20 min (estimation) |
+| **Tokens Utilisés** | ~150,000 (estimation) |
+| **Coût Total Session** | **~€1.50** (estimation) |
+
+## ✅ Ce qui a été réalisé
+
+- ✅ Report des réservations Calendly de test vers Supabase
+- ✅ Descriptif détaillé du travail en PDF, avec test des 11 pages de l'application
 
 ---
 
@@ -336,4 +383,4 @@
 
 ---
 
-**Dernière mise à jour**: 2026-12-12 · Session 10 · ~30 min · ~€1.50 (est.) · Réservation Calendly et CGV/S
+**Dernière mise à jour**: 2026-12-13 · Session 13 · ~20 min · ~€1.50 (est.) · Facturation sans tarifs
