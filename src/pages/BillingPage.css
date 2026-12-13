@@ -164,3 +164,7 @@
   .invoice-row { grid-template-columns: 1fr auto; row-gap: 8px; }
   .invoice-status, .invoice-actions { grid-column: span 1; }
 }
+
+.echeance { display: flex; align-items: center; justify-content: flex-end; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
+.echeance > span:first-child { margin-right: auto; }
+.lien-info { margin-top: 14px; font-size: 14px; color: #f3d98b; }

@@ -30,10 +30,10 @@ const EXECUTIVE_PROTOCOLS = [
     name: 'Le Protocole Élite Rituels',
     subtitle: 'Optimisation flash haute fréquence',
     duration: '13 semaines',
-    rhythm: 'Rythme : 15 minutes • tous les jours',
+    rhythm: 'Rythme : 15 minutes • 5 fois par semaine',
     durationLabel: 'Durée : 1 trimestre (13 semaines)',
     description:
-      "Un format ultra-intensif quotidien conçu pour les agendas en flux tendu. Ce protocole agit comme un catalyseur d'énergie matinal ou un reset de focus entre deux conseils d'administration, permettant de maintenir un niveau de vigilance et de tonicité maximal.",
+      "Un format ultra-intensif à haute fréquence conçu pour les agendas en flux tendu. Ce protocole agit comme un catalyseur d'énergie matinal ou un reset de focus entre deux conseils d'administration, permettant de maintenir un niveau de vigilance et de tonicité maximal.",
     phases: [
       { phase: 'Échauffement', detail: "Inclus et calibré pour l'activation neuromusculaire immédiate." },
       { phase: 'Corps de séance', detail: '5 séries de haute intensité de 2 minutes.' },

@@ -23,7 +23,7 @@ const MODE_LABEL = 'Live distanciel';
 /* Types de rendez-vous (durée en minutes) */
 const TYPES_RDV = [
   { id: 'impulsion', label: '10 séances · 15 minutes', duree: 15 },
-  { id: 'elite-rituels', label: '13 semaines · 15 minutes / jour', duree: 15 },
+  { id: 'elite-rituels', label: '13 semaines · 15 minutes 5 fois / semaine', duree: 15 },
   { id: 'clarte-endurance', label: '26 semaines · 30 minutes 3 fois / semaine', duree: 30 },
 ];
 

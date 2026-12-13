@@ -24,6 +24,7 @@
 - ✅ Facturation : montants retirés, formules renommées, paiement par lien sécurisé Crédit Agricole (branche « facturation-sans-tarifs »)
 - ✅ CGV/S (articles 2 et 4) et tableau de bord alignés
 - ✅ Offres : nouveau « Protocole Impulsion » (10 séances de 15 min), repris dans le questionnaire, l’agenda et la messagerie
+- ✅ Facturation : « Total réglé » et « En attente » par mois, statuts Payée / En attente / Payer ; trois offres côte à côte sur iPad ; CGV/S et rythme de 5 séances par semaine mis à jour
 - ⏳ Mise en ligne et migration Supabase en attente de confirmation
 
 ---

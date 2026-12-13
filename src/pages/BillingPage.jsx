@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import {
   FaFileInvoiceDollar, FaPlus, FaMinus, FaWallet, FaLock, FaReceipt,
+  FaCheckCircle, FaHourglassHalf, FaCreditCard,
 } from 'react-icons/fa';
 import './BillingPage.css';
 
@@ -16,8 +17,15 @@ const FORMULES = [
 ];
 
 const FACTURES = [
-  { libelle: '10 séances' },
-  { libelle: '13 semaines', echeances: ['1er mois', '2e mois', '3e mois'] },
+  { libelle: '10 séances', lignes: [{ nom: '10 séances', payee: true }] },
+  {
+    libelle: '13 semaines',
+    lignes: [
+      { nom: '1er mois', payee: true },
+      { nom: '2e mois', payee: false },
+      { nom: '3e mois', payee: false },
+    ],
+  },
 ];
 
 const LS_BILLING = 'oswald_billing';
@@ -31,6 +39,8 @@ export default function BillingPage() {
 
   // Réécrit la clé sans les anciennes factures chiffrées de démonstration.
   useEffect(() => { saveLS(LS_BILLING, { forfait }); }, [forfait]);
+
+  const [lienInfo, setLienInfo] = useState(false);
 
   const restantes = Math.max(0, forfait.achetees - forfait.consommees);
 
@@ -58,6 +68,16 @@ export default function BillingPage() {
           <FaWallet className="kpi-ic" />
           <span className="kpi-num">{restantes}</span>
           <span className="kpi-lbl">Séances restantes</span>
+        </div>
+        <div className="kpi">
+          <FaCheckCircle className="kpi-ic green" />
+          <span className="kpi-num">1er mois</span>
+          <span className="kpi-lbl">Total réglé</span>
+        </div>
+        <div className="kpi">
+          <FaHourglassHalf className="kpi-ic orange" />
+          <span className="kpi-num">2e et 3e mois</span>
+          <span className="kpi-lbl">En attente</span>
         </div>
       </div>
 
@@ -91,14 +111,30 @@ export default function BillingPage() {
             {FACTURES.map((f) => (
               <div key={f.libelle} className="invoice-item">
                 <span className="invoice-lbl">{f.libelle}</span>
-                {f.echeances && (
-                  <ul>
-                    {f.echeances.map((e) => <li key={e}>{e}</li>)}
-                  </ul>
-                )}
+                {f.lignes.map((l) => (
+                  <div key={l.nom} className="echeance">
+                    <span>{l.nom}</span>
+                    {l.payee ? (
+                      <span className="invoice-status pay"><FaCheckCircle /> Payée</span>
+                    ) : (
+                      <>
+                        <span className="invoice-status wait"><FaHourglassHalf /> En attente</span>
+                        <button className="pay-btn" onClick={() => setLienInfo(true)}>
+                          <FaCreditCard /> Payer
+                        </button>
+                      </>
+                    )}
+                  </div>
+                ))}
               </div>
             ))}
           </div>
+          {lienInfo && (
+            <p className="lien-info" role="status">
+              <FaLock /> Le lien sécurisé du Crédit Agricole vous est transmis avec la facture. Réglez
+              depuis l'application de la banque.
+            </p>
+          )}
         </section>
       </div>
     </div>

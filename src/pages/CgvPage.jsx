@@ -14,7 +14,7 @@ const LEGAL = {
   email: 'coach.oswald@yahoo.com',
   telephone: '06 88 74 74 12',
   assurance: 'AXA — contrat RC Pro n° 0000011180888904',
-  dateMaj: '12 décembre 2026',
+  dateMaj: '13 décembre 2026',
 };
 
 const isTodo = (v) => typeof v === 'string' && v.toLowerCase().startsWith('à compléter');
@@ -62,8 +62,13 @@ const ARTICLES = [
     content: (
       <>
         <p>
-          Les prestations proposées sont décrites dans la rubrique « Offres » de l'application.
+          Les prestations, en direct à distance, sont décrites dans la rubrique « Offres » de l'application :
         </p>
+        <ul className="legal-list">
+          <li><strong>Protocole Impulsion</strong> : 10 séances de 15 minutes, au calendrier convenu avec le Coach.</li>
+          <li><strong>Protocole Élite Rituels</strong> : 13 semaines, 5 séances de 15 minutes par semaine, facturé en trois échéances mensuelles.</li>
+          <li><strong>Protocole Clarté & Endurance</strong> : 26 semaines, 3 séances de 30 minutes par semaine.</li>
+        </ul>
         <p>
           Les prix sont indiqués en euros. Le tarif est communiqué au Client avant toute commande, puis
           figure sur la facture qui lui est transmise directement par voie sécurisée. Les prestations sont
@@ -97,7 +102,8 @@ const ARTICLES = [
     content: (
       <p>
         Le règlement s'effectue par un lien sécurisé du Crédit Agricole. Sauf mention contraire, les
-        prestations sont payables d'avance. La facture est transmise directement au Client par voie
+        prestations sont payables d'avance ; en cas d'échéances mensuelles, chacune est payable au début de
+        la période concernée. La facture est transmise directement au Client par voie
         sécurisée.
       </p>
     ),
