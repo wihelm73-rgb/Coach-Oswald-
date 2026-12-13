@@ -25,6 +25,7 @@
 - ✅ CGV/S (articles 2 et 4) et tableau de bord alignés
 - ✅ Offres : nouveau « Protocole Impulsion » (10 séances de 15 min), repris dans le questionnaire, l’agenda et la messagerie
 - ✅ Facturation : « Total réglé » et « En attente » par mois, statuts Payée / En attente / Payer ; trois offres côte à côte sur iPad ; CGV/S et rythme de 5 séances par semaine mis à jour
+- ✅ Facturation et CGV/S : confidentialité des paiements (RGPD) ; CGV/S : choix d’une des trois offres et signature électronique
 - ⏳ Mise en ligne et migration Supabase en attente de confirmation
 
 ---

@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { FaPrint, FaExclamationTriangle, FaFileContract } from 'react-icons/fa';
+import SignatureCgv from '../components/SignatureCgv';
 import './CgvPage.css';
 
 /* =====================================================================
@@ -100,12 +101,19 @@ const ARTICLES = [
     id: 'paiement',
     title: 'Article 4 — Modalités de paiement',
     content: (
-      <p>
-        Le règlement s'effectue par un lien sécurisé du Crédit Agricole. Sauf mention contraire, les
-        prestations sont payables d'avance ; en cas d'échéances mensuelles, chacune est payable au début de
-        la période concernée. La facture est transmise directement au Client par voie
-        sécurisée.
-      </p>
+      <>
+        <p>
+          Le règlement s'effectue par un lien sécurisé du Crédit Agricole. Sauf mention contraire, les
+          prestations sont payables d'avance ; en cas d'échéances mensuelles, chacune est payable au début de
+          la période concernée. La facture est transmise directement au Client par voie
+          sécurisée.
+        </p>
+        <p>
+          <strong>Confidentialité des paiements.</strong> Pour des raisons de sécurité et de protection des
+          données (RGPD), les informations de paiement restent confidentielles dans l'application du Crédit
+          Agricole. Elles ne figurent pas sur l'application de suivi.
+        </p>
+      </>
     ),
   },
   {
@@ -230,6 +238,11 @@ const ARTICLES = [
           limitation, de portabilité et d'opposition, qu'elle peut exercer en contactant le Coach à l'adresse{' '}
           <Val>{LEGAL.email}</Val>. Elle peut aussi adresser une réclamation à la CNIL (www.cnil.fr).
         </p>
+        <p>
+          <strong>Confidentialité des paiements.</strong> Pour des raisons de sécurité et de protection des
+          données (RGPD), les informations de paiement restent confidentielles dans l'application du Crédit
+          Agricole. Elles ne figurent pas sur l'application de suivi.
+        </p>
       </>
     ),
   },
@@ -297,6 +310,11 @@ export default function CgvPage() {
                 </button>
               </li>
             ))}
+            <li>
+              <button className={active === 'signature' ? 'active' : ''} onClick={() => goTo('signature')}>
+                Choix de l'offre et signature
+              </button>
+            </li>
           </ul>
           <button className="btn-print" onClick={() => window.print()}>
             <FaPrint /> Imprimer / PDF
@@ -320,6 +338,8 @@ export default function CgvPage() {
               {a.content}
             </section>
           ))}
+
+          <SignatureCgv version={LEGAL.dateMaj} coachEmail={LEGAL.email} />
 
           <footer className="cgv-footer">
             <p>© {new Date().getFullYear()} {LEGAL.raisonSociale} — Tous droits réservés.</p>

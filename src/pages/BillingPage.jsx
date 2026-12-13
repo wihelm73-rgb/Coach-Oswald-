@@ -57,12 +57,16 @@ export default function BillingPage() {
         <p className="muted">Décompte des séances et factures.</p>
       </div>
 
+      <p className="demo-note"><strong>Démonstration :</strong> les statuts affichés sur cette page sont des exemples.</p>
+
       <div className="mock-banner">
         <FaLock />
         <span>
           <strong>Les paiements seront à effectuer par un lien sécurisé du Crédit Agricole.</strong>{' '}
           La tarification apparaît sur la facture émise, transmise directement au client par voie
-          sécurisée et réglée dans l'application de la banque Crédit Agricole.
+          sécurisée et réglée dans l'application de la banque Crédit Agricole. Pour des raisons de sécurité
+          et de protection des données (RGPD), les paiements restent confidentiels dans l'application du
+          Crédit Agricole et ne figurent pas sur l'application de suivi.
         </span>
       </div>
 
