@@ -4,10 +4,26 @@
 
 | Métrique | Valeur |
 |----------|--------|
-| **Sessions** | 11 |
-| **Temps Total Passé** | ~530-580 min (~8h50-9h40) |
-| **Tokens Utilisés (cumul)** | ~1,200,000 (estimation) |
-| **Coût Total (cumul)** | **~€16.30** (estimation) |
+| **Sessions** | 12 |
+| **Temps Total Passé** | ~575-625 min (~9h35-10h25) |
+| **Tokens Utilisés (cumul)** | ~1,600,000 (estimation) |
+| **Coût Total (cumul)** | **~€20.30** (estimation) |
+
+---
+
+# 🗓️ Session 12 — 2026-12-13
+
+| Métrique | Valeur |
+|----------|--------|
+| **Durée** | ~45 min (estimation) |
+| **Tokens Utilisés** | ~400,000 (estimation) |
+| **Coût Total Session** | **~€4.00** (estimation) |
+
+## ✅ Ce qui a été réalisé
+
+- ✅ Accès client par e-mail et code, blocable : code écrit et testé avec serveur simulé (branche « acces-client »)
+- ⏳ Migration Supabase à appliquer après confirmation
+- ✅ Analyse complète de l'application en PDF (29 points classés par priorité)
 
 ---
 
@@ -351,4 +367,4 @@
 
 ---
 
-**Dernière mise à jour**: 2026-12-13 · Session 11 · ~20 min · ~€1.50 (est.) · Descriptif PDF et tests
+**Dernière mise à jour**: 2026-12-13 · Session 12 · ~45 min · ~€4.00 (est.) · Accès client et analyse
