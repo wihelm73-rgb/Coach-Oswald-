@@ -239,7 +239,7 @@ const ARTICLES = [
         </p>
         <p>
           Les données des prospects sont conservées 3 ans au plus à compter du dernier contact, celles des
-          clients pendant la relation contractuelle puis 3 ans, et les pièces comptables 10 ans.
+          clients pendant la relation contractuelle puis 3 ans, les contrats conclus en ligne d'au moins 120 € et les pièces comptables 10 ans.
         </p>
         <p>
           Conformément au Règlement Général sur la Protection des Données (RGPD) et à la loi « Informatique et
