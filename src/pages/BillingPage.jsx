@@ -110,7 +110,7 @@ export default function BillingPage() {
           <div className="invoice-list">
             {FACTURES.map((f) => (
               <div key={f.libelle} className="invoice-item">
-                <span className="invoice-lbl">{f.libelle}</span>
+                {f.lignes.length > 1 && <span className="invoice-lbl">{f.libelle}</span>}
                 {f.lignes.map((l) => (
                   <div key={l.nom} className="echeance">
                     <span>{l.nom}</span>
