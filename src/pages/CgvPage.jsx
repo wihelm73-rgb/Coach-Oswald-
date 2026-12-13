@@ -74,9 +74,10 @@ const ARTICLES = [
           <li><strong>Protocole Clarté & Endurance</strong> : 26 semaines, 3 séances de 30 minutes par semaine.</li>
         </ul>
         <p>
-          Les prix sont indiqués en euros. Le tarif est communiqué au Client avant toute commande, puis
-          figure sur la facture qui lui est transmise directement par voie sécurisée. Les prestations sont
-          facturées sur la base du tarif en vigueur au moment de la commande.
+          Les prix sont indiqués en euros. Avant toute commande, le Client reçoit par e-mail une proposition de
+          tarifs (prix total et échéancier) qu'il date et signe. Après son accord, une facture lui est adressée :
+          il y porte la mention « Bon pour accord », la date et sa signature. Les prestations sont facturées au
+          tarif de la proposition signée.
         </p>
       </>
     ),
@@ -88,7 +89,7 @@ const ARTICLES = [
       <>
         <p>
           La commande est confirmée après validation par le Client de l'offre choisie et, le cas échéant, du
-          paiement correspondant. La validation en ligne suit ces étapes, en français : choix de l'offre et
+          paiement correspondant. La commande se déroule ainsi : proposition de tarifs signée, validation en ligne, puis facture signée « Bon pour accord ». La validation en ligne suit ces étapes, en français : choix de l'offre et
           saisie des informations, acceptation des conditions, signature personnelle, récapitulatif (où le
           Client peut corriger toute erreur), puis validation. Un accusé de réception portant une référence est
           affiché et un exemplaire est adressé par e-mail. Le Coach archive cet exemplaire pendant dix ans
@@ -113,7 +114,7 @@ const ARTICLES = [
           Le règlement s'effectue par un lien sécurisé du Crédit Agricole. Sauf mention contraire, les
           prestations sont payables d'avance ; en cas d'échéances mensuelles, chacune est payable au début de
           la période concernée. La facture est transmise directement au Client par voie
-          sécurisée.
+          sécurisée, et le Client la retourne datée et signée avec la mention « Bon pour accord ».
         </p>
         <p>
           <strong>Confidentialité des paiements.</strong> Pour des raisons de sécurité et de protection des

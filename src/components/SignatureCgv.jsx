@@ -23,7 +23,7 @@ const lignesRecap = (s) => [
   ['Qualité', s.qualite === 'professionnel' ? 'Professionnel' : 'Particulier'],
   ['Adresse', s.adresse],
   ['E-mail', s.email],
-  ['Devis', s.devis],
+  ['Proposition de tarifs signée', s.devis],
   ['Version des CGV/CGU', s.version],
   ['CGV/CGU acceptées', 'Oui'],
   ['Début avant la fin des 14 jours', s.debutImmediat ? 'Oui, demandé expressément' : 'Non'],
@@ -241,12 +241,12 @@ export default function SignatureCgv({ version }) {
               <label>Nom et prénom<input value={f.nom} onChange={set('nom')} autoComplete="name" maxLength={120} /></label>
               <label>E-mail<input type="email" value={f.email} onChange={set('email')} autoComplete="email" maxLength={160} /></label>
               <label>Adresse postale<input value={f.adresse} onChange={set('adresse')} autoComplete="street-address" maxLength={240} /></label>
-              <label>Numéro du devis reçu<input value={f.devis} onChange={set('devis')} maxLength={60} /></label>
+              <label>Référence de la proposition de tarifs signée<input value={f.devis} onChange={set('devis')} maxLength={60} /></label>
             </div>
 
             <label className="signature-accord">
               <input type="checkbox" checked={f.prixVerifie} onChange={set('prixVerifie')} />
-              <span>J'ai reçu le devis indiquant le prix total de l'offre et l'échéancier, et je les ai vérifiés. (obligatoire)</span>
+              <span>J'ai reçu par e-mail la proposition de tarifs, je l'ai datée et signée, et j'en ai vérifié le prix total et l'échéancier. (obligatoire)</span>
             </label>
             <label className="signature-accord">
               <input type="checkbox" checked={f.accepte} onChange={set('accepte')} />
@@ -292,7 +292,7 @@ export default function SignatureCgv({ version }) {
             <>
               <p className="signature-aide">
                 Vérifiez le récapitulatif ci-dessus. Le bouton de validation vaut validation électronique de
-                votre commande ; le prix est celui de votre devis.
+                votre commande ; le prix est celui de la proposition de tarifs que vous avez signée.
               </p>
               <div className="signature-actions">
                 <button type="button" className="btn-signer" onClick={valider} disabled={envoi}>

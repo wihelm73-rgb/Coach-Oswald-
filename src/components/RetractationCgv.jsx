@@ -49,7 +49,7 @@ export default function RetractationCgv({ coachEmail }) {
           <div className="signature-champs">
             <label>Nom et prénom<input value={f.nom} onChange={set('nom')} autoComplete="name" maxLength={120} /></label>
             <label>E-mail pour l'accusé de réception<input type="email" value={f.email} onChange={set('email')} autoComplete="email" maxLength={160} /></label>
-            <label>Contrat concerné (référence, offre ou devis)<input value={f.contrat} onChange={set('contrat')} maxLength={200} /></label>
+            <label>Contrat concerné (référence, offre ou proposition de tarifs)<input value={f.contrat} onChange={set('contrat')} maxLength={200} /></label>
           </div>
           <div className="signature-actions">
             <button type="submit" className="btn-signer" disabled={!complet || envoi}>

@@ -156,7 +156,7 @@ Deno.serve(async (req: Request) => {
       `Client : ${nom} (${d.qualite === 'professionnel' ? 'professionnel' : 'particulier'})`,
       `Adresse : ${adresse}`,
       `E-mail : ${email}`,
-      `Devis indiquant le prix : ${devis} (reçu et vérifié, déclaré par le client)`,
+      `Proposition de tarifs signée : ${devis} (prix vérifié, déclaré par le client)`,
       `Conditions acceptées : CGV/CGU, version du ${version}`,
       `Début avant la fin du délai de 14 jours : ${d.debutImmediat === true ? 'demandé expressément' : 'non demandé'}`,
       `Informations de santé : ${d.sante === true ? 'traitement accepté' : 'non accepté'}`,
