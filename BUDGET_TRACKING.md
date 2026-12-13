@@ -408,6 +408,7 @@
 - Rétractation en ligne « Renoncer au contrat ici »
 - Agent d'envoi par e-mail et d'archivage (fonction Supabase écrite et testée en simulation, non déployée)
 - Vérification des textes officiels et dossier PDF destiné à un avocat
+- Documents PDF mis à jour (caractéristiques, analyse, CGV) et mise en ligne sur OVH à la demande du coach
 
 ---
 

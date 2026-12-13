@@ -92,7 +92,7 @@ const ARTICLES = [
           paiement correspondant. Les informations utiles (offre, tarifs, déroulement, rétractation) sont présentées au Client lors de la visioconférence d'information, puis reprises par écrit dans la proposition de tarifs envoyée par e-mail. La commande se déroule ainsi : proposition de tarifs signée, validation en ligne, puis facture signée « Bon pour accord ». La validation en ligne suit ces étapes, en français : choix de l'offre et
           saisie des informations, acceptation des conditions, signature personnelle, récapitulatif (où le
           Client peut corriger toute erreur), puis validation. Un accusé de réception portant une référence est
-          affiché et un exemplaire est adressé par e-mail. Le Coach archive cet exemplaire pendant dix ans
+          affiché et le Client peut enregistrer son exemplaire, que le Coach lui confirme par e-mail. Le Coach archive cet exemplaire pendant dix ans
           lorsque le contrat atteint 120 € ; le Client peut y accéder sur simple demande. Le Client garantit l'exactitude des informations communiquées lors de son
           inscription. Le Coach se réserve le droit de refuser une demande pour motif légitime.
         </p>
@@ -234,7 +234,7 @@ const ARTICLES = [
         <p>
           Elles ne sont ni vendues ni cédées. Elles sont accessibles au Coach et, pour les seuls besoins du
           service, à ses prestataires techniques : Calendly (réservation), Google (agenda et visio), WhatsApp
-          (messagerie), Supabase (base de données, région de Paris), Brevo (envoi des exemplaires par e-mail) et OVH (hébergement du site). Certains
+          (messagerie), Supabase (base de données, région de Paris), et OVH (hébergement du site). Certains
           peuvent traiter des données hors de l'Union européenne, avec les garanties prévues par le RGPD.
         </p>
         <p>
