@@ -48,7 +48,7 @@ const AUTO_REPLIES = [
   },
   {
     test: /\b(horaire|heure|quand|matin|week)/,
-    reply: "Les séances de coaching ont lieu entre 7h00 et 14h00, du lundi au dimanche. Les visios d'information se prennent du lundi au vendredi entre 14h00 et 19h00.",
+    reply: "Les séances ont lieu du lundi au dimanche : départ de 6h30 à 13h30 pour les formules de 13 et 26 semaines, de 12h00 à 12h30 pour la formule 10 séances. Les visios d'information se prennent du lundi au vendredi entre 14h00 et 19h00.",
   },
   {
     test: /\b(materiel|equipement|salle|lieu|distance|domicile)/,

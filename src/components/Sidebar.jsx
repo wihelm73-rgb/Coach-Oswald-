@@ -5,7 +5,7 @@ import {
 import logoImage from '../assets/coach-oswald-logo.png';
 import { PROTECTED_PAGES } from '../constants/protectedPages';
 
-export default function Sidebar({ activePage, setActivePage, isOpen, isLoggedIn, userEmail, onOpenLogin, onLogout }) {
+export default function Sidebar({ activePage, setActivePage, isOpen, isLoggedIn, isCoach, userEmail, onOpenLogin, onLogout }) {
   const menuItems = [
     { id: 'home', label: 'Accueil', icon: FaHome },
     { id: 'programs', label: 'Programmes', icon: FaDumbbell },
@@ -18,6 +18,7 @@ export default function Sidebar({ activePage, setActivePage, isOpen, isLoggedIn,
     { id: 'offers', label: 'Offres', icon: FaTag },
     { id: 'billing', label: 'Facturation', icon: FaCreditCard },
     { id: 'account', label: 'Mon compte', icon: FaIdCard },
+    ...(isCoach ? [{ id: 'coach', label: 'Espace coach', icon: FaUserCircle }] : []),
   ];
 
   return (

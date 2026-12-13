@@ -1,10 +1,13 @@
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useEffect } from 'react';
 import {
   FaDumbbell, FaPlus, FaTrash, FaArrowUp, FaArrowDown, FaPlay, FaSave,
   FaCheck, FaTimes, FaPen, FaHistory, FaChartLine, FaBook, FaClipboardList,
-  FaSearch, FaStopwatch, FaRoute, FaRedo
+  FaSearch, FaStopwatch, FaRoute, FaRedo, FaLock
 } from 'react-icons/fa';
 import data from '../data/exercises.json';
+import { supabase } from '../lib/supabase';
+import { sauver } from '../lib/store';
+import { OFFRES } from '../lib/offres';
 import './ProgramsPage.css';
 
 const { muscleGroups, exercises } = data;
@@ -21,13 +24,6 @@ const loadLS = (key, fallback) => {
     return raw ? JSON.parse(raw) : fallback;
   } catch {
     return fallback;
-  }
-};
-const saveLS = (key, value) => {
-  try {
-    localStorage.setItem(key, JSON.stringify(value));
-  } catch {
-    /* quota dépassé : on ignore silencieusement */
   }
 };
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
@@ -61,8 +57,20 @@ const makeProgramItem = (ex) => ({
   rest: 60,
 });
 
-export default function ProgramsPage() {
+export default function ProgramsPage({ client }) {
   const [view, setView] = useState('programs'); // programs | library | history
+  const creationOk = Boolean(client?.creation_unlocked && OFFRES[client.offer]?.creation);
+  const [assignes, setAssignes] = useState(() => loadLS('oswald_programmes_coach', []));
+
+  useEffect(() => {
+    if (!client) return;
+    supabase.from('app_programs').select('*').eq('user_id', client.user_id).order('created_at', { ascending: false })
+      .then(({ data }) => {
+        if (!data) return;
+        setAssignes(data);
+        try { localStorage.setItem('oswald_programmes_coach', JSON.stringify(data)); } catch { /* ignore */ }
+      });
+  }, [client]);
   const [programs, setPrograms] = useState(() => loadLS(LS_PROGRAMS, []));
   const [sessions, setSessions] = useState(() => loadLS(LS_SESSIONS, []));
 
@@ -71,11 +79,11 @@ export default function ProgramsPage() {
 
   const persistPrograms = (next) => {
     setPrograms(next);
-    saveLS(LS_PROGRAMS, next);
+    sauver('programs', next);
   };
   const persistSessions = (next) => {
     setSessions(next);
-    saveLS(LS_SESSIONS, next);
+    sauver('sessions', next);
   };
 
   /* ---------- séance en cours ---------- */
@@ -147,6 +155,26 @@ export default function ProgramsPage() {
       <div className="prog-body">
         {view === 'programs' && (
           <ProgramsList
+            titre="Programmes attribués par Coach Oswald"
+            vide="Coach Oswald n'a pas encore attribué de programme."
+            programs={assignes}
+            sessions={sessions}
+            onStart={startSession}
+          />
+        )}
+        {view === 'programs' && !creationOk && client && (
+          <div className="empty-state">
+            <FaLock className="empty-icon" />
+            <p>Créer mes propres programmes : option verrouillée</p>
+            <p className="muted">
+              {OFFRES[client.offer]?.creation
+                ? 'Coach Oswald la débloque, sur abonnement, après le suivi de vos séances.'
+                : 'Option réservée aux formules de 13 et 26 semaines.'}
+            </p>
+          </div>
+        )}
+        {view === 'programs' && creationOk && (
+          <ProgramsList
             programs={programs}
             sessions={sessions}
             onNew={() =>
@@ -175,24 +203,30 @@ export default function ProgramsPage() {
 /* ====================================================================== */
 /* Liste des programmes                                                   */
 /* ====================================================================== */
-function ProgramsList({ programs, sessions, onNew, onEdit, onDelete, onStart, onDuplicate }) {
+function ProgramsList({ titre = 'Mes propres programmes', vide, programs, sessions, onNew, onEdit, onDelete, onStart, onDuplicate }) {
   return (
     <div>
       <div className="section-head">
-        <h2>Mes programmes d'entraînement</h2>
-        <button className="btn btn-primary" onClick={onNew}>
-          <FaPlus /> Nouveau programme
-        </button>
+        <h2>{titre}</h2>
+        {onNew && (
+          <button className="btn btn-primary" onClick={onNew}>
+            <FaPlus /> Nouveau programme
+          </button>
+        )}
       </div>
 
       {programs.length === 0 ? (
         <div className="empty-state">
           <FaDumbbell className="empty-icon" />
-          <p>Aucun programme pour le moment.</p>
-          <p className="muted">Créez votre premier programme à partir de la bibliothèque de {exercises.length} exercices.</p>
-          <button className="btn btn-primary" onClick={onNew}>
-            <FaPlus /> Créer un programme
-          </button>
+          <p>{vide || 'Aucun programme pour le moment.'}</p>
+          {onNew && (
+            <>
+              <p className="muted">Créez votre premier programme à partir de la bibliothèque de {exercises.length} exercices.</p>
+              <button className="btn btn-primary" onClick={onNew}>
+                <FaPlus /> Créer un programme
+              </button>
+            </>
+          )}
         </div>
       ) : (
         <div className="card-grid">
@@ -219,15 +253,19 @@ function ProgramsList({ programs, sessions, onNew, onEdit, onDelete, onStart, on
                   <button className="btn btn-primary" disabled={!p.exercises.length} onClick={() => onStart(p)}>
                     <FaPlay /> Démarrer
                   </button>
-                  <button className="btn" onClick={() => onEdit(p)} title="Modifier">
-                    <FaPen />
-                  </button>
-                  <button className="btn" onClick={() => onDuplicate(p)} title="Dupliquer">
-                    <FaRedo />
-                  </button>
-                  <button className="btn btn-danger" onClick={() => onDelete(p.id)} title="Supprimer">
-                    <FaTrash />
-                  </button>
+                  {onEdit && (
+                    <>
+                      <button className="btn" onClick={() => onEdit(p)} title="Modifier">
+                        <FaPen />
+                      </button>
+                      <button className="btn" onClick={() => onDuplicate(p)} title="Dupliquer">
+                        <FaRedo />
+                      </button>
+                      <button className="btn btn-danger" onClick={() => onDelete(p.id)} title="Supprimer">
+                        <FaTrash />
+                      </button>
+                    </>
+                  )}
                 </div>
               </div>
             );
@@ -241,7 +279,7 @@ function ProgramsList({ programs, sessions, onNew, onEdit, onDelete, onStart, on
 /* ====================================================================== */
 /* Éditeur de programme                                                   */
 /* ====================================================================== */
-function ProgramEditor({ initial, onCancel, onSave }) {
+export function ProgramEditor({ initial, onCancel, onSave }) {
   const [name, setName] = useState(initial.name);
   const [description, setDescription] = useState(initial.description);
   const [items, setItems] = useState(initial.exercises);

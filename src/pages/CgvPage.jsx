@@ -161,6 +161,20 @@ const ARTICLES = [
           considérée comme due.
         </p>
         <p>
+          <strong>Horaires.</strong> Les séances débutent entre 6h30 et 13h30 pour les formules de 13 et
+          26 semaines, et entre 12h00 et 12h30 pour la formule de 10 séances, du lundi au dimanche.
+        </p>
+        <p>
+          <strong>Décompte des séances.</strong> Une séance planifiée et non annulée est décomptée
+          automatiquement 24 heures après son horaire. Le Client peut l'annuler dans l'application jusqu'à
+          24 heures avant ; au-delà, il contacte le Coach.
+        </p>
+        <p>
+          <strong>Défaut de paiement.</strong> En cas d'échéance impayée, le Coach peut suspendre l'accès aux
+          espaces personnels de l'application et les séances, après en avoir informé le Client, jusqu'au
+          règlement.
+        </p>
+        <p>
           En cas d'empêchement du Coach, la séance sera reportée à une date convenue ensemble, sans frais pour
           le Client.
         </p>
@@ -230,6 +244,12 @@ const ARTICLES = [
           organiser les rendez-vous, à gérer la relation contractuelle et le suivi des prestations, et à
           remplir les obligations comptables. Elles reposent sur les mesures précontractuelles et le contrat,
           sur les obligations légales et, pour la prospection professionnelle, sur l'intérêt légitime du Coach.
+        </p>
+        <p>
+          Pour les clients disposant d'un compte, les rendez-vous, programmes, résultats de tests, suivi des
+          séances et réponses à l'audit sont enregistrés dans l'application et conservés aussi sur l'appareil
+          du Client. Les réponses de l'audit sur les douleurs et le stress, ainsi que les notes de séance,
+          restent uniquement sur l'appareil.
         </p>
         <p>
           Elles ne sont ni vendues ni cédées. Elles sont accessibles au Coach et, pour les seuls besoins du

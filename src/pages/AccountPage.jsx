@@ -1,9 +1,9 @@
 import { useState } from 'react';
 import { FaIdCard, FaEnvelope, FaPhone, FaSave, FaCheckCircle } from 'react-icons/fa';
+import { sauver } from '../lib/store';
 import './AccountPage.css';
 
 const loadLS = (k, f) => { try { const r = localStorage.getItem(k); return r ? JSON.parse(r) : f; } catch { return f; } };
-const saveLS = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* ignore */ } };
 
 const LS_PROFILE = 'oswald_profile';
 
@@ -22,7 +22,7 @@ export default function AccountPage({ loginEmail }) {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    saveLS(LS_PROFILE, profile);
+    sauver('profile', profile);
     setSaved(true);
   };
 

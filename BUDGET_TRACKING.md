@@ -4,10 +4,10 @@
 
 | Métrique | Valeur |
 |----------|--------|
-| **Sessions** | 14 |
-| **Temps Total Passé** | ~640-690 min (~10h40-11h30) |
+| **Sessions** | 15 |
+| **Temps Total Passé** | ~685-735 min (~11h25-12h15) |
 | **Tokens Utilisés (cumul)** | ~2,000,000 (estimation) |
-| **Coût Total (cumul)** | **~€25.30** (estimation) |
+| **Coût Total (cumul)** | **~€28.80** (estimation) |
 
 ---
 
@@ -412,4 +412,19 @@
 
 ---
 
-**Dernière mise à jour**: 2026-12-13 · Session 14 · ~45 min · ~€3.50 (est.) · Validation électronique et dossier juridique
+# 🗓️ Session 15 — 2026-12-13
+
+| Métrique | Valeur |
+|----------|--------|
+| **Durée** | ~45 min (estimation) |
+| **Coût** | ~€3.50 (estimation) |
+
+## ✅ Ce qui a été réalisé
+
+- Connexion réelle (e-mail + code), blocage pour impayé, espace coach
+- Programmes attribués, création par le client verrouillée, données enregistrées dans Supabase
+- Pointage automatique 24 h après la séance, nouveaux horaires par formule, CGV mises à jour
+
+---
+
+**Dernière mise à jour**: 2026-12-13 · Session 15 · ~45 min · ~€3.50 (est.) · Comptes clients et espace coach

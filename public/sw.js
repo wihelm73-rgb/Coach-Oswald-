@@ -1,7 +1,7 @@
 // Service worker minimal pour Coach Oswald — permet l'usage hors-ligne une fois l'app
 // ouverte au moins une fois (toutes les données restent en localStorage, aucun appel réseau
 // applicatif n'est mis en cache ici, seulement les fichiers statiques du build).
-const CACHE_NAME = 'oswald-cache-v1';
+const CACHE_NAME = 'oswald-cache-v2';
 const OFFLINE_URLS = ['./', './index.html', './manifest.webmanifest'];
 
 self.addEventListener('install', (event) => {

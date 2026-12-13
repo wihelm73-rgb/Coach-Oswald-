@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { FaClipboardList, FaCheckCircle, FaPrint, FaTrash } from 'react-icons/fa';
+import { sauver } from '../lib/store';
 import './AuditPage.css';
 
 /* =====================================================================
@@ -26,11 +27,14 @@ const PROTOCOLES = [
   { id: 'clarte-endurance', label: 'Protocole Clarté & Endurance', detail: 'Format de fond de 30 min | 3 fois par semaine' },
 ];
 
-const CRENEAUX = [
-  { id: 'aube', label: 'Aube / Premier créneau', detail: '06h30 - 08h30' },
-  { id: 'debut-matinee', label: 'Début de matinée', detail: '08h30 - 10h30' },
-  { id: 'fin-matinee', label: 'Fin de matinée / Pré-déjeuner', detail: '10h30 - 12h30' },
-];
+const CRENEAUX = {
+  midi: [{ id: 'midi', label: 'Pause de midi', detail: 'départ entre 12h00 et 12h30' }],
+  matin: [
+    { id: 'aube', label: 'Aube / Premier créneau', detail: '06h30 - 08h30' },
+    { id: 'debut-matinee', label: 'Début de matinée', detail: '08h30 - 10h30' },
+    { id: 'fin-matinee', label: 'Fin de matinée / Pré-déjeuner', detail: '10h30 - 14h00' },
+  ],
+};
 
 const EMPTY_FORM = {
   identite: '',
@@ -48,7 +52,6 @@ const EMPTY_FORM = {
 
 const LS_AUDIT = 'oswald_audit';
 const loadLS = (k, f) => { try { const r = localStorage.getItem(k); return r ? JSON.parse(r) : f; } catch { return f; } };
-const saveLS = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* ignore */ } };
 
 export default function AuditPage({ preselectedProtocol }) {
   const saved = loadLS(LS_AUDIT, null);
@@ -72,14 +75,14 @@ export default function AuditPage({ preselectedProtocol }) {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    saveLS(LS_AUDIT, form);
+    sauver('audit', form);
     setSubmitted(true);
   };
 
   const handleReset = () => {
     setForm(EMPTY_FORM);
     setSubmitted(false);
-    saveLS(LS_AUDIT, null);
+    sauver('audit', null);
   };
 
   return (
@@ -96,8 +99,8 @@ export default function AuditPage({ preselectedProtocol }) {
 
       {submitted && (
         <div className="audit-banner">
-          <FaCheckCircle /> Votre audit a été enregistré. Votre coach en tiendra compte pour calibrer votre
-          protocole.
+          <FaCheckCircle /> Votre audit a été enregistré. Les informations de santé (douleurs, stress) restent sur votre
+          appareil : signalez-les à votre coach de vive voix.
           <button className="audit-link-btn" onClick={() => setSubmitted(false)}>Modifier mes réponses</button>
         </div>
       )}
@@ -241,15 +244,15 @@ export default function AuditPage({ preselectedProtocol }) {
             <div className="audit-rule">
               <strong>Règle de performance & sécurité :</strong> afin de maximiser l'efficacité de vos séances
               et de vous garantir un boost d'énergie optimal pour toute votre journée, les accompagnements
-              s'effectuent exclusivement en matinée. Aucune séance n'est assurée en fin de journée afin de
+              s'effectuent en début de journée (à partir de 6h30 pour les formules de 13 et 26 semaines, à la pause de midi pour la formule 10 séances). Aucune séance n'est assurée en fin de journée afin de
               prévenir tout risque de blessure lié à la fatigue physique et cognitive accumulée durant votre
               activité professionnelle.
             </div>
 
             <div className="audit-field">
-              <span>Sélection de votre créneau préférentiel (matinée uniquement)</span>
+              <span>Sélection de votre créneau préférentiel (horaires de votre formule)</span>
               <div className="audit-radio-list">
-                {CRENEAUX.map((c) => (
+                {CRENEAUX[form.protocole === 'impulsion' ? 'midi' : 'matin'].map((c) => (
                   <label key={c.id} className="audit-radio">
                     <input
                       type="radio"

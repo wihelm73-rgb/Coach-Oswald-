@@ -1,46 +1,24 @@
 import { useState } from 'react';
 import {
-  FaCalendarPlus, FaCalendarCheck, FaCalendarAlt, FaClock, FaVideo, FaMapMarkerAlt,
-  FaWhatsapp, FaTrash, FaCheck, FaTimes, FaGoogle, FaDownload, FaBell, FaRegClock,
+  FaCalendarPlus, FaCalendarCheck, FaCalendarAlt, FaClock, FaVideo,
+  FaWhatsapp, FaTimes, FaGoogle, FaDownload, FaBell, FaRegClock,
 } from 'react-icons/fa';
+import { supabase } from '../lib/supabase';
+import { OFFRES, annulable, estPointee, decompte } from '../lib/offres';
+import { useRdv } from '../lib/useRdv';
 import './AgendaPage.css';
 
 /* =====================================================================
  * CONFIGURATION AGENDA — À PERSONNALISER PAR LE COACH
  * ===================================================================== */
-const WHATSAPP_NUMBER = ''; // ← même numéro que la Messagerie, ex : "33612345678"
+const WHATSAPP_NUMBER = '33688747412';
 const COACH_NAME = 'Coach Oswald';
-
-/* Disponibilités hebdomadaires (créneaux proposés au client) */
-/* Créneaux de 30 min, de 07:00 à 14:00 (dernier départ 13:30) */
-const ALL_SLOTS = Array.from({ length: 14 }, (_, i) => `${String(7 + Math.floor(i / 2)).padStart(2, '0')}:${i % 2 ? '30' : '00'}`);
-const DISPONIBILITES = ['Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi', 'Dimanche']
-  .map((jour) => ({ jour, creneaux: ALL_SLOTS }));
 
 /* Mode unique : live distanciel */
 const MODE_LABEL = 'Live distanciel';
 
-/* Types de rendez-vous (durée en minutes) */
-const TYPES_RDV = [
-  { id: 'impulsion', label: '10 séances · 15 minutes', duree: 15 },
-  { id: 'elite-rituels', label: '13 semaines · 15 minutes 5 fois / semaine', duree: 15 },
-  { id: 'clarte-endurance', label: '26 semaines · 30 minutes 3 fois / semaine', duree: 30 },
-];
-
-const LS_RDV = 'oswald_rdv';
-const loadLS = (k, f) => { try { const r = localStorage.getItem(k); return r ? JSON.parse(r) : f; } catch { return f; } };
-const saveLS = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* ignore */ } };
-const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
-
 const pad = (n) => String(n).padStart(2, '0');
-/* Types retirés de la liste, conservés pour afficher correctement les anciens RDV */
-const TYPES_ARCHIVES = [
-  { id: 'decouverte', label: 'Séance découverte (offerte)', duree: 45 },
-  { id: 'individuel', label: 'Séance individuelle', duree: 60 },
-  { id: 'visio', label: 'Coaching en visio', duree: 60 },
-  { id: 'bilan', label: 'Bilan / suivi', duree: 30 },
-];
-const typeById = (id) => [...TYPES_RDV, ...TYPES_ARCHIVES].find((t) => t.id === id) || TYPES_RDV[0];
+const typeById = (id) => OFFRES[id] || OFFRES.impulsion;
 
 /* Date/heure de début + fin (objets Date locaux) */
 const rdvDates = (rdv) => {
@@ -53,8 +31,6 @@ const fmtICS = (d) =>
 const fmtFrDate = (d) =>
   d.toLocaleDateString('fr-FR', { weekday: 'long', day: '2-digit', month: 'long', year: 'numeric' });
 
-/* Libellé du mode (les anciens RDV présentiel/visio restent lisibles) */
-const modeLabel = (m) => (m === 'presentiel' ? 'Présentiel' : m === 'visio' ? 'Visio' : MODE_LABEL);
 
 const STATUS = {
   demande: { label: 'Demandé', cls: 'st-demande' },
@@ -62,20 +38,29 @@ const STATUS = {
   annule: { label: 'Annulé', cls: 'st-annule' },
 };
 
-export default function AgendaPage() {
-  const [rdvs, setRdvs] = useState(() => loadLS(LS_RDV, []));
+export default function AgendaPage({ client }) {
+  const { rdvs, recharger } = useRdv(client?.user_id);
+  const offre = OFFRES[client?.offer] || OFFRES.impulsion;
   const todayStr = new Date().toISOString().slice(0, 10);
-  const [form, setForm] = useState({ type: 'impulsion', date: todayStr, time: '07:00', mode: 'live', note: '' });
+  const [form, setForm] = useState({ date: todayStr, time: offre.creneaux[0], note: '' });
+  const [erreur, setErreur] = useState('');
+  const { total, faites, restantes } = decompte(client?.offer, rdvs);
 
-  const persist = (next) => { setRdvs(next); saveLS(LS_RDV, next); };
-
-  const addRdv = (e) => {
+  const addRdv = async (e) => {
     e.preventDefault();
-    persist([{ id: uid(), ...form, status: 'demande', createdAt: new Date().toISOString() }, ...rdvs]);
+    setErreur('');
+    const { error } = await supabase.from('app_rdv')
+      .insert({ user_id: client.user_id, date: form.date, time: form.time, note: form.note });
+    if (error) return setErreur(error.message);
     setForm((f) => ({ ...f, note: '' }));
+    recharger();
   };
-  const setStatus = (id, status) => persist(rdvs.map((r) => (r.id === id ? { ...r, status } : r)));
-  const remove = (id) => persist(rdvs.filter((r) => r.id !== id));
+  const annuler = async (id) => {
+    setErreur('');
+    const { error } = await supabase.from('app_rdv').update({ status: 'annule' }).eq('id', id);
+    if (error) setErreur(error.message);
+    recharger();
+  };
 
   /* Tri chronologique + séparation à venir / passés */
   const now = new Date();
@@ -91,7 +76,7 @@ export default function AgendaPage() {
       action: 'TEMPLATE',
       text: buildTitle(rdv),
       dates: `${fmtICS(start)}/${fmtICS(end)}`,
-      details: `Mode : ${modeLabel(rdv.mode)}${rdv.note ? `\nNote : ${rdv.note}` : ''}`,
+      details: `Mode : ${MODE_LABEL}${rdv.note ? `\nNote : ${rdv.note}` : ''}`,
     });
     return `https://calendar.google.com/calendar/render?${params.toString()}`;
   };
@@ -103,7 +88,7 @@ export default function AgendaPage() {
       `UID:${rdv.id}@coach-oswald`, `DTSTAMP:${fmtICS(new Date())}`,
       `DTSTART:${fmtICS(start)}`, `DTEND:${fmtICS(end)}`,
       `SUMMARY:${buildTitle(rdv)}`,
-      `DESCRIPTION:Mode ${modeLabel(rdv.mode)}${rdv.note ? ' - ' + rdv.note : ''}`,
+      `DESCRIPTION:Mode ${MODE_LABEL}${rdv.note ? ' - ' + rdv.note : ''}`,
       'BEGIN:VALARM', 'TRIGGER:-PT1H', 'ACTION:DISPLAY', 'DESCRIPTION:Rappel séance', 'END:VALARM',
       'BEGIN:VALARM', 'TRIGGER:-P1D', 'ACTION:DISPLAY', 'DESCRIPTION:Rappel séance demain', 'END:VALARM',
       'END:VEVENT', 'END:VCALENDAR',
@@ -119,7 +104,7 @@ export default function AgendaPage() {
   const confirmWhatsApp = (rdv) => {
     if (!WHATSAPP_NUMBER) return;
     const { start } = rdvDates(rdv);
-    const text = `Bonjour ${COACH_NAME} 👋, je souhaite confirmer un rendez-vous : ${typeById(rdv.type).label}, le ${fmtFrDate(start)} à ${rdv.time} (${modeLabel(rdv.mode).toLowerCase()}).`;
+    const text = `Bonjour ${COACH_NAME} 👋, je souhaite confirmer un rendez-vous : ${typeById(rdv.type).label}, le ${fmtFrDate(start)} à ${rdv.time} (${MODE_LABEL.toLowerCase()}).`;
     window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
   };
 
@@ -133,74 +118,48 @@ export default function AgendaPage() {
       <div className="agenda-layout">
         {/* ---- Colonne gauche : demande de RDV ---- */}
         <section className="agenda-form-card">
-          <h3><FaCalendarPlus /> Demander un rendez-vous</h3>
+          <h3><FaCalendarPlus /> Planifier une séance</h3>
+          <p><strong>{offre.label}</strong></p>
+          <p className="muted">{faites} pointée(s) sur {total} · {restantes} restante(s)</p>
           <form onSubmit={addRdv}>
-            <label className="field">
-              <span>Offre</span>
-              <select value={form.type} onChange={(e) => setForm({ ...form, type: e.target.value })}>
-                {TYPES_RDV.map((t) => (
-                  <option key={t.id} value={t.id}>{t.label}</option>
-                ))}
-              </select>
-            </label>
-
             <div className="field-row">
               <label className="field">
                 <span>Date</span>
                 <input type="date" min={todayStr} value={form.date} onChange={(e) => setForm({ ...form, date: e.target.value })} required />
               </label>
               <label className="field">
-                <span>Horaire</span>
+                <span>Horaire (Paris)</span>
                 <select value={form.time} onChange={(e) => setForm({ ...form, time: e.target.value })}>
-                  {ALL_SLOTS.map((s) => <option key={s} value={s}>{s}</option>)}
+                  {offre.creneaux.map((c) => <option key={c} value={c}>{c}</option>)}
                 </select>
               </label>
             </div>
-
-            <div className="field">
-              <span>Mode</span>
-              <div className="mode-toggle">
-                <button type="button" className="active" disabled>
-                  <FaVideo /> {MODE_LABEL}
-                </button>
-              </div>
-            </div>
-
             <label className="field">
               <span>Note (optionnel)</span>
-              <textarea rows={2} value={form.note} onChange={(e) => setForm({ ...form, note: e.target.value })} placeholder="Objectif, contrainte horaire…" />
+              <textarea rows={2} maxLength={500} value={form.note} onChange={(e) => setForm({ ...form, note: e.target.value })} placeholder="Objectif, contrainte horaire…" />
             </label>
-
-            <button type="submit" className="btn-add"><FaCalendarPlus /> Ajouter le rendez-vous</button>
+            <button type="submit" className="btn-add" disabled={!client}><FaCalendarPlus /> Ajouter la séance</button>
+            {erreur && <p role="alert">{erreur}</p>}
           </form>
-
-          {/* Disponibilités */}
-          <div className="dispo-block">
-            <h4><FaRegClock /> Créneaux habituels</h4>
-            <ul className="dispo-list">
-              {DISPONIBILITES.map((d) => (
-                <li key={d.jour}>
-                  <span className="dispo-day">{d.jour}</span>
-                  <span className="dispo-slots">{d.creneaux.join(' · ')}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
+          <p className="muted">
+            <FaRegClock /> Du lundi au dimanche, {offre.horaires}. Une séance non annulée est pointée
+            automatiquement 24 h après son horaire. Annulation possible jusqu'à 24 h avant.
+          </p>
         </section>
 
         {/* ---- Colonne droite : liste des RDV ---- */}
         <section className="agenda-list">
           <div className="reminder-banner">
-            <FaBell /> Ajoutez vos rendez-vous à <strong>Google Agenda</strong> ou via le fichier{' '}
-            <strong>.ics</strong> pour activer les <strong>rappels automatiques</strong> (1 jour et 1 h avant).
+            <FaBell /> <span>Ajoutez vos rendez-vous à <strong>Google Agenda</strong> ou via le fichier{' '}
+            <strong>.ics</strong> pour activer les <strong>rappels automatiques</strong> (1 jour et 1 h avant).</span>
           </div>
 
           <h3><FaCalendarCheck /> Rendez-vous à venir <span className="count">{upcoming.length}</span></h3>
           {upcoming.length === 0 ? (
-            <p className="muted empty">Aucun rendez-vous à venir. Demandez votre première séance →</p>
+            <p className="muted empty">Aucun rendez-vous à venir. Planifiez votre première séance.</p>
           ) : (
             upcoming.map((r) => (
-              <RdvCard key={r.id} rdv={r} onStatus={setStatus} onRemove={remove}
+              <RdvCard key={r.id} rdv={r} onCancel={annuler}
                 google={googleLink} ics={downloadICS} whatsapp={confirmWhatsApp} waReady={!!WHATSAPP_NUMBER} />
             ))
           )}
@@ -209,7 +168,7 @@ export default function AgendaPage() {
             <>
               <h3 className="past-title"><FaCalendarAlt /> Historique & annulés</h3>
               {others.map((r) => (
-                <RdvCard key={r.id} rdv={r} past onStatus={setStatus} onRemove={remove}
+                <RdvCard key={r.id} rdv={r} past onCancel={annuler}
                   google={googleLink} ics={downloadICS} whatsapp={confirmWhatsApp} waReady={!!WHATSAPP_NUMBER} />
               ))}
             </>
@@ -220,7 +179,7 @@ export default function AgendaPage() {
   );
 }
 
-function RdvCard({ rdv, past, onStatus, onRemove, google, ics, whatsapp, waReady }) {
+function RdvCard({ rdv, past, onCancel, google, ics, whatsapp, waReady }) {
   const { start } = rdvDates(rdv);
   const t = typeById(rdv.type);
   const st = STATUS[rdv.status];
@@ -233,11 +192,11 @@ function RdvCard({ rdv, past, onStatus, onRemove, google, ics, whatsapp, waReady
       <div className="rdv-info">
         <div className="rdv-top">
           <strong>{t.label}</strong>
-          <span className={`status ${st.cls}`}>{st.label}</span>
+          <span className={`status ${st.cls}`}>{estPointee(rdv) ? 'Pointée' : st.label}</span>
         </div>
         <div className="rdv-meta">
           <span><FaClock /> {rdv.time} · {t.duree} min</span>
-          <span>{rdv.mode === 'presentiel' ? <FaMapMarkerAlt /> : <FaVideo />} {modeLabel(rdv.mode)}</span>
+          <span><FaVideo /> {MODE_LABEL}</span>
         </div>
         {rdv.note && <p className="rdv-note">📝 {rdv.note}</p>}
         <div className="rdv-actions">
@@ -252,13 +211,9 @@ function RdvCard({ rdv, past, onStatus, onRemove, google, ics, whatsapp, waReady
               <FaWhatsapp /> Confirmer
             </button>
           )}
-          {rdv.status !== 'confirme' && rdv.status !== 'annule' && (
-            <button className="mini-btn ok" onClick={() => onStatus(rdv.id, 'confirme')}><FaCheck /> Confirmé</button>
+          {annulable(rdv) && (
+            <button className="mini-btn ko" onClick={() => onCancel(rdv.id)}><FaTimes /> Annuler</button>
           )}
-          {rdv.status !== 'annule' && (
-            <button className="mini-btn ko" onClick={() => onStatus(rdv.id, 'annule')}><FaTimes /> Annuler</button>
-          )}
-          <button className="mini-btn danger" onClick={() => onRemove(rdv.id)} title="Supprimer"><FaTrash /></button>
         </div>
       </div>
     </div>

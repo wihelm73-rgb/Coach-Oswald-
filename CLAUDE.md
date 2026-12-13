@@ -5,7 +5,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ## Project
 
 Coach Oswald — a React + Vite single-page app for a personal-training coach: exercise library,
-programs, tests, agenda, billing, etc. No backend; all data persists in `localStorage`. Theme
+programs, tests, agenda, billing, etc. Backend Supabase (comptes, données clients) avec copie locale dans `localStorage`. Theme
 colors: Or `#D4AF37`, Orange `#FF6B35`, Cuivre `#B87333` (thème sombre).
 
 ## Commands
@@ -56,12 +56,11 @@ consumed by [TutosPage.jsx](src/pages/TutosPage.jsx), sorted by `publishedAt` de
 files live in `public/tutos/` (served as-is by Vite, not imported/hashed) — added via the
 `/ajouter-tuto` slash command rather than by hand.
 
-**Auth (stub)**: [useAuth.js](src/lib/useAuth.js) fakes a session in `localStorage` (`oswald_auth`)
-— `login()` accepts any non-empty email/password, no real check yet. Pages listed in
-[protectedPages.js](src/constants/protectedPages.js) render
-[AuthGate.jsx](src/components/AuthGate.jsx) instead of their real content when logged out; keep
-that list in sync when adding a page that should require login. Purely local — no backend, no
-plan to add one; keep the same `{ user, isLoggedIn, login, logout }` shape if this ever changes.
+**Comptes et données** : connexion Supabase par e-mail + code attribué par le coach (`src/lib/useAuth.js`).
+Les données client passent par `sauver()` de [store.js](src/lib/store.js) (jamais les champs de santé vers
+le serveur). Tables `app_*` et `coach_admins` protégées par RLS (blocage impayé, option de création de
+programmes). Règles des formules dans [offres.js](src/lib/offres.js), reprises par le déclencheur
+`private.rdv_regles`. Fonction `coach-admin` : création des comptes. Espace coach : `CoachPage.jsx`.
 
 ## Commandes Claude Code personnalisées
 

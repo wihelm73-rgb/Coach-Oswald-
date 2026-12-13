@@ -3,11 +3,13 @@ import {
   FaDumbbell, FaStopwatch, FaWallet, FaCalendarCheck, FaBullseye, FaFire,
   FaPlus, FaTrash, FaMinus, FaChartBar, FaRegCalendarAlt, FaTrophy,
 } from 'react-icons/fa';
+import { sauver } from '../lib/store';
+import { decompte } from '../lib/offres';
+import { useRdv } from '../lib/useRdv';
 import './DashboardPage.css';
 
 /* ---------- lecture des données des autres modules ---------- */
 const loadLS = (k, f) => { try { const r = localStorage.getItem(k); return r ? JSON.parse(r) : f; } catch { return f; } };
-const saveLS = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* ignore */ } };
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
 
 const LS_DASH = 'oswald_dashboard';
@@ -26,8 +28,8 @@ const seedDash = () => ({
   weekStart: mondayOf(new Date()).toISOString(),
   goals: [
     { id: uid(), label: 'Séances ce mois', current: 0, target: 12, unit: 'séances' },
-    { id: uid(), label: 'Poids cible atteint', current: 2, target: 5, unit: 'kg' },
-    { id: uid(), label: 'Litres d’eau / jour', current: 1.5, target: 2, unit: 'L' },
+    { id: uid(), label: 'Poids cible atteint', current: 0, target: 5, unit: 'kg' },
+    { id: uid(), label: 'Litres d’eau / jour', current: 0, target: 2, unit: 'L' },
   ],
   habits: [
     { id: uid(), label: 'Entraînement', days: [false, false, false, false, false, false, false] },
@@ -36,15 +38,14 @@ const seedDash = () => ({
   ],
 });
 
-export default function DashboardPage() {
+export default function DashboardPage({ client }) {
   const [dash, setDash] = useState(() => loadLS(LS_DASH, seedDash()));
   const [newGoal, setNewGoal] = useState('');
   const [newHabit, setNewHabit] = useState('');
 
   /* Données agrégées (lecture seule) des autres modules */
   const sessions = loadLS('oswald_sessions', []);
-  const rdvs = loadLS('oswald_rdv', []);
-  const billing = loadLS('oswald_billing', { forfait: { achetees: 0, consommees: 0 } });
+  const { rdvs } = useRdv(client?.user_id);
 
   /* Réinitialisation hebdomadaire des habitudes */
   useEffect(() => {
@@ -58,12 +59,12 @@ export default function DashboardPage() {
     }
   }, []); // eslint-disable-line
 
-  useEffect(() => { saveLS(LS_DASH, dash); }, [dash]);
+  useEffect(() => { sauver('dashboard', dash); }, [dash]);
 
   /* ---------- KPI ---------- */
   const totalSeances = sessions.length;
   const totalMinutes = sessions.reduce((t, s) => t + (s.durationMin || 0), 0);
-  const seancesRestantes = Math.max(0, (billing.forfait?.achetees || 0) - (billing.forfait?.consommees || 0));
+  const seancesRestantes = decompte(client?.offer, rdvs).restantes;
 
   const nextRdv = useMemo(() => {
     const now = new Date();

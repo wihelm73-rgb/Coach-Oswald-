@@ -1,7 +1,7 @@
 import logoImage from '../assets/coach-oswald-logo.png';
 import './HomePage.css';
 
-export default function HomePage() {
+export default function HomePage({ onStart }) {
   return (
     <div className="home-page">
       {/* Présentation de l'application */}
@@ -140,7 +140,7 @@ export default function HomePage() {
 
       {/* CTA */}
       <section className="cta-section">
-        <button className="cta-button">
+        <button className="cta-button" onClick={onStart}>
           Commencer mon Parcours
         </button>
       </section>

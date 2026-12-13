@@ -3,6 +3,7 @@ import {
   FaHeartbeat, FaDumbbell, FaRunning, FaChild, FaWeight, FaPlus, FaTrash,
   FaChevronDown, FaArrowUp, FaArrowDown, FaMinus, FaChartLine, FaClipboardCheck,
 } from 'react-icons/fa';
+import { sauver } from '../lib/store';
 import './TestsPage.css';
 
 /* =====================================================================
@@ -43,7 +44,6 @@ const TESTS = [
 
 const LS_TESTS = 'oswald_tests';
 const loadLS = (k, f) => { try { const r = localStorage.getItem(k); return r ? JSON.parse(r) : f; } catch { return f; } };
-const saveLS = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* ignore */ } };
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
 const fmtDate = (iso) => new Date(iso).toLocaleDateString('fr-FR', { day: '2-digit', month: 'short', year: '2-digit' });
 
@@ -51,7 +51,7 @@ export default function TestsPage() {
   const [results, setResults] = useState(() => loadLS(LS_TESTS, {}));
   const [cat, setCat] = useState('all');
 
-  const persist = (next) => { setResults(next); saveLS(LS_TESTS, next); };
+  const persist = (next) => { setResults(next); sauver('tests', next); };
   const addResult = (testId, date, value) => {
     const list = [...(results[testId] || []), { id: uid(), date, value }].sort((a, b) => new Date(a.date) - new Date(b.date));
     persist({ ...results, [testId]: list });
