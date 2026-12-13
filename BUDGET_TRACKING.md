@@ -4,8 +4,8 @@
 
 | Métrique | Valeur |
 |----------|--------|
-| **Sessions** | 13 |
-| **Temps Total Passé** | ~595-645 min (~9h55-10h45) |
+| **Sessions** | 14 |
+| **Temps Total Passé** | ~640-690 min (~10h40-11h30) |
 | **Tokens Utilisés (cumul)** | ~2,000,000 (estimation) |
 | **Coût Total (cumul)** | **~€25.30** (estimation) |
 
