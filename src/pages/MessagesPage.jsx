@@ -44,7 +44,7 @@ const AUTO_REPLIES = [
   },
   {
     test: /\b(programme|offre|protocole|information|seance|semaine|duree)/,
-    reply: "Deux programmes, en direct à distance : 13 semaines à raison de 15 minutes par jour, ou 26 semaines à raison de 30 minutes 3 fois par semaine. La visio permet de choisir le plus adapté.",
+    reply: "Trois formules, en direct à distance : 10 séances de 15 minutes, 13 semaines à raison de 15 minutes par jour, ou 26 semaines à raison de 30 minutes 3 fois par semaine. La visio permet de choisir le plus adapté.",
   },
   {
     test: /\b(horaire|heure|quand|matin|week)/,

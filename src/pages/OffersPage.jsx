@@ -8,6 +8,24 @@ import './OffersPage.css';
 /* Protocoles d'accompagnement Executive (programmes annuels premium) */
 const EXECUTIVE_PROTOCOLS = [
   {
+    id: 'impulsion',
+    name: 'Le Protocole Impulsion',
+    subtitle: 'Mise en route ciblée',
+    duration: '10 séances',
+    rhythm: 'Rythme : 15 minutes par séance',
+    durationLabel: 'Durée : 10 séances, calendrier convenu avec le coach',
+    description:
+      "Un format court pour entrer dans la méthode sans bouleverser votre agenda. En dix séances, ce protocole pose les bases techniques du travail pieds-poings et du gainage isométrique, relance votre énergie et installe un rituel de concentration que vous pourrez prolonger.",
+    phases: [
+      { phase: 'Échauffement', detail: '3 minutes d’activation articulaire et cardio progressive.' },
+      { phase: 'Corps de séance', detail: '4 séries de 2 minutes (technique, cardio et exercices isométriques).' },
+      { phase: 'Récupération', detail: '3 micro-pauses de 30 secondes (hydratation et recentrage) entre les séries.' },
+      { phase: 'Retour au calme', detail: '2 minutes 30 secondes de respiration et de retour à la clarté mentale.' },
+    ],
+    followUp:
+      "1 bilan à la dixième séance pour mesurer les progrès et choisir la suite de l'accompagnement.",
+  },
+  {
     id: 'elite-rituels',
     name: 'Le Protocole Élite Rituels',
     subtitle: 'Optimisation flash haute fréquence',

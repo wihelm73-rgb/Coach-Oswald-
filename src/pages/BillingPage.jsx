@@ -77,7 +77,7 @@ export default function BillingPage() {
             <button className="counter-btn" aria-label="Pointer une séance" onClick={() => decompter(1)} disabled={restantes <= 0}><FaPlus /></button>
           </div>
 
-          <h4 className="recharge-title">Recharger des séances</h4>
+          <h4 className="recharge-title">Les formules</h4>
           <ul className="pack-list">
             {FORMULES.map((f) => (
               <li key={f} className="pack-item">{f}</li>
