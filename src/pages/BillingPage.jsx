@@ -33,16 +33,19 @@ const loadLS = (k, f) => { try { const r = localStorage.getItem(k); return r ? J
 const saveLS = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* ignore */ } };
 
 export default function BillingPage() {
-  const [forfait, setForfait] = useState(
-    () => loadLS(LS_BILLING, {}).forfait || { achetees: 10, consommees: 3 }
-  );
+  // Version du forfait : une ancienne valeur enregistrée sur l'appareil est remplacée.
+  const [forfait, setForfait] = useState(() => {
+    const saved = loadLS(LS_BILLING, {});
+    return (saved.version === 2 && saved.forfait) || { achetees: 46, consommees: 3 };
+  });
 
   // Réécrit la clé sans les anciennes factures chiffrées de démonstration.
-  useEffect(() => { saveLS(LS_BILLING, { forfait }); }, [forfait]);
+  useEffect(() => { saveLS(LS_BILLING, { version: 2, forfait }); }, [forfait]);
+
+  const restantes = Math.max(0, forfait.achetees - forfait.consommees);
 
   const [lienInfo, setLienInfo] = useState(false);
 
-  const restantes = Math.max(0, forfait.achetees - forfait.consommees);
 
   const decompter = (delta) =>
     setForfait((f) => ({ ...f, consommees: Math.min(f.achetees, Math.max(0, f.consommees + delta)) }));
