@@ -89,7 +89,7 @@ const ARTICLES = [
       <>
         <p>
           La commande est confirmée après validation par le Client de l'offre choisie et, le cas échéant, du
-          paiement correspondant. La commande se déroule ainsi : proposition de tarifs signée, validation en ligne, puis facture signée « Bon pour accord ». La validation en ligne suit ces étapes, en français : choix de l'offre et
+          paiement correspondant. Les informations utiles (offre, tarifs, déroulement, rétractation) sont présentées au Client lors de la visioconférence d'information, puis reprises par écrit dans la proposition de tarifs envoyée par e-mail. La commande se déroule ainsi : proposition de tarifs signée, validation en ligne, puis facture signée « Bon pour accord ». La validation en ligne suit ces étapes, en français : choix de l'offre et
           saisie des informations, acceptation des conditions, signature personnelle, récapitulatif (où le
           Client peut corriger toute erreur), puis validation. Un accusé de réception portant une référence est
           affiché et un exemplaire est adressé par e-mail. Le Coach archive cet exemplaire pendant dix ans
