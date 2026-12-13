@@ -56,12 +56,14 @@ consumed by [TutosPage.jsx](src/pages/TutosPage.jsx), sorted by `publishedAt` de
 files live in `public/tutos/` (served as-is by Vite, not imported/hashed) — added via the
 `/ajouter-tuto` slash command rather than by hand.
 
-**Auth (stub)**: [useAuth.js](src/lib/useAuth.js) fakes a session in `localStorage` (`oswald_auth`)
-— `login()` accepts any non-empty email/password, no real check yet. Pages listed in
-[protectedPages.js](src/constants/protectedPages.js) render
-[AuthGate.jsx](src/components/AuthGate.jsx) instead of their real content when logged out; keep
-that list in sync when adding a page that should require login. Purely local — no backend, no
-plan to add one; keep the same `{ user, isLoggedIn, login, logout }` shape if this ever changes.
+**Accès client** : [useAuth.js](src/lib/useAuth.js) vérifie e-mail + code auprès de Supabase
+(fonctions RPC de `supabase/migrations/acces_clients_par_code.sql`, appelées par
+[supabaseApi.js](src/lib/supabaseApi.js)). Le code est attribué par le coach (`definir_code_client`),
+blocable (`bloquer_client` / `debloquer_client`), non modifiable par le client. Les pages de
+[protectedPages.js](src/constants/protectedPages.js) affichent
+[AuthGate.jsx](src/components/AuthGate.jsx) hors connexion. Garder la forme
+`{ user, isLoggedIn, login, logout }` (`login` est asynchrone). Le reste des données reste en
+`localStorage`.
 
 ## Commandes Claude Code personnalisées
 

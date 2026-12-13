@@ -1,16 +1,18 @@
 import { useState } from 'react';
 import { FaTimes, FaLock } from 'react-icons/fa';
 
-// Modale de connexion — bouchon (voir src/lib/useAuth.js) : accepte tout email/mot de passe non
-// vides.
+// Modale de connexion : e-mail + code attribué par Coach Oswald (voir src/lib/useAuth.js).
 export default function LoginModal({ onClose, onLogin }) {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
+  const [enCours, setEnCours] = useState(false);
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    const result = onLogin(email, password);
+    setEnCours(true);
+    const result = await onLogin(email, password);
+    setEnCours(false);
     if (!result.ok) {
       setError(result.error);
       return;
@@ -42,7 +44,7 @@ export default function LoginModal({ onClose, onLogin }) {
             />
           </label>
           <label>
-            Mot de passe
+            Code Coach Oswald
             <input
               type="password"
               value={password}
@@ -51,7 +53,9 @@ export default function LoginModal({ onClose, onLogin }) {
             />
           </label>
           {error && <p className="form-error">{error}</p>}
-          <button type="submit" className="cta-button">Se connecter</button>
+          <button type="submit" className="cta-button" disabled={enCours}>
+            {enCours ? 'Vérification…' : 'Se connecter'}
+          </button>
         </form>
       </div>
     </div>
