@@ -4,10 +4,10 @@
 
 | Métrique | Valeur |
 |----------|--------|
-| **Sessions** | 15 |
-| **Temps Total Passé** | ~685-735 min (~11h25-12h15) |
-| **Tokens Utilisés (cumul)** | ~2,000,000 (estimation) |
-| **Coût Total (cumul)** | **~€28.80** (estimation) |
+| **Sessions** | 16 |
+| **Temps Total Passé** | ~715-765 min (~11h55-12h45) |
+| **Tokens Utilisés (cumul)** | ~2,600,000 (estimation) |
+| **Coût Total (cumul)** | **~€31.80** (estimation) |
 
 ---
 
@@ -427,4 +427,20 @@
 
 ---
 
-**Dernière mise à jour**: 2026-12-13 · Session 15 · ~45 min · ~€3.50 (est.) · Comptes clients et espace coach
+# 🗓️ Session 16 — 2026-12-14
+
+| Métrique | Valeur |
+|----------|--------|
+| **Durée** | ~30 min (estimation) |
+| **Tokens Utilisés** | ~600,000 (estimation) |
+| **Coût** | ~€3.00 (estimation) |
+
+## ✅ Ce qui a été réalisé
+
+- Compte de connexion administrateur (espace coach) créé
+- Vérification de l'affichage et de l'installation sur téléphone, tablette et ordinateur
+- Tableau de bord : affichage corrigé sur téléphone
+
+---
+
+**Dernière mise à jour**: 2026-12-14 · Session 16 · ~30 min · ~€3.00 (est.) · Accès coach et affichage mobile

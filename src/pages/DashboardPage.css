@@ -123,3 +123,26 @@
 @media (max-width: 880px) {
   .dash-grid { grid-template-columns: 1fr; }
 }
+
+/* Téléphone : les panneaux restent dans la largeur de l'écran */
+@media (max-width: 480px) {
+  .dash-page { padding: 20px 16px 48px; }
+  .dash-grid { grid-template-columns: minmax(0, 1fr); }
+  .dash-panel { padding: 18px 14px; }
+  .week-chart { gap: 6px; }
+  .habit { gap: 6px; }
+  .habit-label { min-width: 0; overflow-wrap: anywhere; }
+  .habit-days { gap: 3px; }
+  .habit-head .habit-days span,
+  .day-dot { width: 24px; }
+  .day-dot { height: 24px; flex-shrink: 0; }
+  .habit-head { padding-right: 28px; }
+  .add-row input { min-width: 0; }
+}
+
+/* Très petits écrans : le nom de l'habitude passe au-dessus des jours */
+@media (max-width: 360px) {
+  .habit { flex-wrap: wrap; }
+  .habit-label { flex-basis: 100%; }
+  .habit .habit-days { margin-left: auto; }
+}
