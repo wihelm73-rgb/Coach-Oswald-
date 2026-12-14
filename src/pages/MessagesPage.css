@@ -30,7 +30,7 @@
 }
 .channel-card:hover { transform: translateY(-4px); border-color: var(--primary-gold); }
 .channel-card h3 { font-size: 19px; }
-.channel-card p { font-size: 14px; flex: 1; }
+.channel-card p { font-size: 14px; flex: 1; overflow-wrap: anywhere; }
 
 .channel-icon {
   width: 56px;
@@ -43,7 +43,7 @@
   color: #fff;
   margin-bottom: 4px;
 }
-.channel-card.whatsapp .channel-icon { background: linear-gradient(135deg, #25d366, #128c7e); }
+.channel-card.email .channel-icon { background: linear-gradient(135deg, #d4af37, #b87333); }
 .channel-card.call .channel-icon { background: linear-gradient(135deg, #25d366, #075e54); }
 .channel-card.meet .channel-icon { background: linear-gradient(135deg, #00897b, #1a73e8); }
 

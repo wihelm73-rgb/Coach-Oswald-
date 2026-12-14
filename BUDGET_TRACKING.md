@@ -4,10 +4,10 @@
 
 | Métrique | Valeur |
 |----------|--------|
-| **Sessions** | 16 |
-| **Temps Total Passé** | ~715-765 min (~11h55-12h45) |
+| **Sessions** | 17 |
+| **Temps Total Passé** | ~735-785 min (~12h15-13h05) |
 | **Tokens Utilisés (cumul)** | ~2,600,000 (estimation) |
-| **Coût Total (cumul)** | **~€31.80** (estimation) |
+| **Coût Total (cumul)** | **~€33.30** (estimation) |
 
 ---
 
@@ -444,4 +444,20 @@
 
 ---
 
-**Dernière mise à jour**: 2026-12-14 · Session 16 · ~30 min · ~€3.00 (est.) · Accès coach et affichage mobile
+# 🗓️ Session 17 — 2026-12-14
+
+| Métrique | Valeur |
+|----------|--------|
+| **Durée** | ~20 min (estimation) |
+| **Tokens Utilisés** | ~300,000 (estimation) |
+| **Coût** | ~€1.50 (estimation) |
+
+## ✅ Ce qui a été réalisé
+
+- Nouvelles CGV/CGU intégrées (visio Google Meet uniquement, messages par e-mail, WhatsApp pour la voix)
+- Messagerie et agenda : messages écrits par e-mail ; appels par réseau mobile ou WhatsApp
+- Mise en ligne sur OVH et mise à jour de la fonction « valider-cgv »
+
+---
+
+**Dernière mise à jour**: 2026-12-14 · Session 17 · ~20 min · ~€1.50 (est.) · Canaux de contact et CGV

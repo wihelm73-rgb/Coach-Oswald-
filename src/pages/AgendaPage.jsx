@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import {
   FaCalendarPlus, FaCalendarCheck, FaCalendarAlt, FaClock, FaVideo,
-  FaWhatsapp, FaTimes, FaGoogle, FaDownload, FaBell, FaRegClock,
+  FaEnvelope, FaTimes, FaGoogle, FaDownload, FaBell, FaRegClock,
 } from 'react-icons/fa';
 import { supabase } from '../lib/supabase';
 import { OFFRES, annulable, estPointee, decompte } from '../lib/offres';
@@ -11,7 +11,7 @@ import './AgendaPage.css';
 /* =====================================================================
  * CONFIGURATION AGENDA — À PERSONNALISER PAR LE COACH
  * ===================================================================== */
-const WHATSAPP_NUMBER = '33688747412';
+const COACH_EMAIL = 'coach.oswald@yahoo.com';
 const COACH_NAME = 'Coach Oswald';
 
 /* Mode unique : live distanciel */
@@ -101,11 +101,11 @@ export default function AgendaPage({ client }) {
     URL.revokeObjectURL(url);
   };
 
-  const confirmWhatsApp = (rdv) => {
-    if (!WHATSAPP_NUMBER) return;
+  const confirmEmail = (rdv) => {
     const { start } = rdvDates(rdv);
-    const text = `Bonjour ${COACH_NAME} 👋, je souhaite confirmer un rendez-vous : ${typeById(rdv.type).label}, le ${fmtFrDate(start)} à ${rdv.time} (${MODE_LABEL.toLowerCase()}).`;
-    window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
+    const subject = `Confirmation de rendez-vous du ${fmtFrDate(start)}`;
+    const text = `Bonjour ${COACH_NAME}, je souhaite confirmer un rendez-vous : ${typeById(rdv.type).label}, le ${fmtFrDate(start)} à ${rdv.time} (${MODE_LABEL.toLowerCase()}).`;
+    window.location.href = `mailto:${COACH_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(text)}`;
   };
 
   return (
@@ -160,7 +160,7 @@ export default function AgendaPage({ client }) {
           ) : (
             upcoming.map((r) => (
               <RdvCard key={r.id} rdv={r} onCancel={annuler}
-                google={googleLink} ics={downloadICS} whatsapp={confirmWhatsApp} waReady={!!WHATSAPP_NUMBER} />
+                google={googleLink} ics={downloadICS} email={confirmEmail} />
             ))
           )}
 
@@ -169,7 +169,7 @@ export default function AgendaPage({ client }) {
               <h3 className="past-title"><FaCalendarAlt /> Historique & annulés</h3>
               {others.map((r) => (
                 <RdvCard key={r.id} rdv={r} past onCancel={annuler}
-                  google={googleLink} ics={downloadICS} whatsapp={confirmWhatsApp} waReady={!!WHATSAPP_NUMBER} />
+                  google={googleLink} ics={downloadICS} email={confirmEmail} />
               ))}
             </>
           )}
@@ -179,7 +179,7 @@ export default function AgendaPage({ client }) {
   );
 }
 
-function RdvCard({ rdv, past, onCancel, google, ics, whatsapp, waReady }) {
+function RdvCard({ rdv, past, onCancel, google, ics, email }) {
   const { start } = rdvDates(rdv);
   const t = typeById(rdv.type);
   const st = STATUS[rdv.status];
@@ -206,11 +206,9 @@ function RdvCard({ rdv, past, onCancel, google, ics, whatsapp, waReady }) {
           <button className="mini-btn" onClick={() => ics(rdv)} title="Télécharger .ics (Outlook, Apple…)">
             <FaDownload /> .ics
           </button>
-          {waReady && (
-            <button className="mini-btn wa" onClick={() => whatsapp(rdv)} title="Confirmer par WhatsApp">
-              <FaWhatsapp /> Confirmer
-            </button>
-          )}
+          <button className="mini-btn" onClick={() => email(rdv)} title="Confirmer par e-mail">
+            <FaEnvelope /> Confirmer
+          </button>
           {annulable(rdv) && (
             <button className="mini-btn ko" onClick={() => onCancel(rdv.id)}><FaTimes /> Annuler</button>
           )}
