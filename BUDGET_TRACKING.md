@@ -457,6 +457,7 @@
 - Nouvelles CGV/CGU intégrées (visio Google Meet uniquement, messages par e-mail, WhatsApp pour la voix)
 - Messagerie et agenda : messages écrits par e-mail ; appels par réseau mobile ou WhatsApp
 - Mise en ligne sur OVH et mise à jour de la fonction « valider-cgv »
+- Mention de franchise en base de TVA ajoutée aux CGV ; activation de l'envoi automatique préparée
 
 ---
 
