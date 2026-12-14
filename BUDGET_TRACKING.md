@@ -440,6 +440,7 @@
 - Compte de connexion administrateur (espace coach) créé
 - Vérification de l'affichage et de l'installation sur téléphone, tablette et ordinateur
 - Tableau de bord : affichage corrigé sur téléphone
+- CGV/CGU finales (17 articles) affichées dans l'application, identiques à l'exemplaire envoyé au client ; mise en ligne
 
 ---
 

@@ -102,7 +102,7 @@
 .cgv-article { padding: 18px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.06); scroll-margin-top: 12px; }
 .cgv-article:last-of-type { border-bottom: none; }
 .cgv-article h3 { color: var(--primary-orange); font-size: 18px; margin-bottom: 10px; }
-.cgv-article p { line-height: 1.7; margin-bottom: 10px; font-size: 15px; }
+.cgv-article p { overflow-wrap: anywhere; line-height: 1.7; margin-bottom: 10px; font-size: 15px; }
 .cgv-article p:last-child { margin-bottom: 0; }
 
 .legal-list { list-style: none; display: flex; flex-direction: column; gap: 6px; margin: 8px 0; }

@@ -250,7 +250,7 @@ export default function SignatureCgv({ version }) {
             </label>
             <label className="signature-accord">
               <input type="checkbox" checked={f.accepte} onChange={set('accepte')} />
-              <span>J'ai lu et j'accepte les conditions générales de vente et d'utilisation, dont le droit de rétractation (article 5) et le traitement de mes données (article 11). (obligatoire)</span>
+              <span>J'ai lu et j'accepte les conditions générales de vente et d'utilisation, dont le droit de rétractation (article 6) et le traitement de mes données (article 13). (obligatoire)</span>
             </label>
             <label className="signature-accord">
               <input type="checkbox" checked={f.debutImmediat} onChange={set('debutImmediat')} />

@@ -20,7 +20,7 @@ const OFFRES: Record<string, [string, string]> = {
 const CORS = {
   'Access-Control-Allow-Origin': '*',
   'Access-Control-Allow-Headers': 'content-type, apikey',
-  'Access-Control-Allow-Methods': 'POST, OPTIONS',
+  'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
 };
 
 const reponse = (statut: number, corps: unknown) =>
@@ -40,7 +40,7 @@ const base64 = (o: Uint8Array) => {
 
 // Les polices PDF standard ne connaissent que le jeu de caractères occidental.
 const imprimable = (t: string) =>
-  t.replace(/[  ]/g, ' ').replace(/[^\n\x20-\x7e¡-ÿ–—‘’“”•…Œœ€]/g, '?');
+  t.replace(/☐/g, '[ ]').replace(/[  ]/g, ' ').replace(/[^\n\x20-\x7e¡-ÿ–—‘’“”•…Œœ€]/g, '?');
 
 async function exemplairePdf(titre: string, lignes: string[], signature?: Uint8Array) {
   const pdf = await PDFDocument.create();
@@ -97,6 +97,14 @@ async function envoyerEmail(destinataire: string, sujet: string, message: string
 
 Deno.serve(async (req: Request) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: CORS });
+  // Contrôle public : empreinte du texte des CGV embarqué et état de la configuration (aucun secret).
+  if (req.method === 'GET') {
+    const h = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(CGV));
+    return reponse(200, {
+      cgv: [...new Uint8Array(h)].map((n) => n.toString(16).padStart(2, '0')).join(''),
+      envoi_configure: Boolean(Deno.env.get('BREVO_API_KEY') && Deno.env.get('EMAIL_EXPEDITEUR')),
+    });
+  }
   if (req.method !== 'POST') return reponse(405, { erreur: 'methode' });
   if (!Deno.env.get('BREVO_API_KEY') || !Deno.env.get('EMAIL_EXPEDITEUR')) return reponse(503, { erreur: 'envoi_non_configure' });
 
