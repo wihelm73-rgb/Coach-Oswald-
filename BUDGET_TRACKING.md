@@ -4,10 +4,10 @@
 
 | Métrique | Valeur |
 |----------|--------|
-| **Sessions** | 15 |
-| **Temps Total Passé** | ~685-735 min (~11h25-12h15) |
-| **Tokens Utilisés (cumul)** | ~2,000,000 (estimation) |
-| **Coût Total (cumul)** | **~€28.80** (estimation) |
+| **Sessions** | 16 |
+| **Temps Total Passé** | ~690-740 min (~11h30-12h20) |
+| **Tokens Utilisés (cumul)** | ~2,030,000 (estimation) |
+| **Coût Total (cumul)** | **~€29.10** (estimation) |
 
 ---
 
@@ -427,4 +427,18 @@
 
 ---
 
-**Dernière mise à jour**: 2026-12-13 · Session 15 · ~45 min · ~€3.50 (est.) · Comptes clients et espace coach
+# 🗓️ Session 16 — 2026-12-15
+
+| Métrique | Valeur |
+|----------|--------|
+| **Durée** | ~5 min (estimation) |
+| **Tokens** | ~30,000 (estimation) |
+| **Coût** | ~€0.30 (estimation) |
+
+## ✅ Ce qui a été réalisé
+
+- Offre 10 séances de 15 minutes mise à jour : séance de groupe de 12h00 à 12h30, connexion 5 minutes avant chaque séance (Offres, CGV, signature des CGV, audit, agenda, messagerie)
+
+---
+
+**Dernière mise à jour**: 2026-12-15 · Session 16 · ~5 min · ~€0.30 (est.) · Offre 10 séances en groupe

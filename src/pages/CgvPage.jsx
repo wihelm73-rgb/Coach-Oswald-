@@ -69,7 +69,7 @@ const ARTICLES = [
           Les prestations, en direct à distance, sont décrites dans la rubrique « Offres » de l'application :
         </p>
         <ul className="legal-list">
-          <li><strong>Protocole Impulsion</strong> : 10 séances de 15 minutes, au calendrier convenu avec le Coach.</li>
+          <li><strong>Protocole Impulsion</strong> : 10 séances de 15 minutes, en groupe, de 12h00 à 12h30, avec connexion 5 minutes avant chaque séance.</li>
           <li><strong>Protocole Élite Rituels</strong> : 13 semaines, 5 séances de 15 minutes par semaine, facturé en trois échéances mensuelles.</li>
           <li><strong>Protocole Clarté & Endurance</strong> : 26 semaines, 3 séances de 30 minutes par semaine.</li>
         </ul>
@@ -162,7 +162,7 @@ const ARTICLES = [
         </p>
         <p>
           <strong>Horaires.</strong> Les séances débutent entre 6h30 et 13h30 pour les formules de 13 et
-          26 semaines, et entre 12h00 et 12h30 pour la formule de 10 séances, du lundi au dimanche.
+          26 semaines, et entre 12h00 et 12h30 pour la formule de 10 séances (séances de groupe, connexion 5 minutes avant chaque séance), du lundi au dimanche.
         </p>
         <p>
           <strong>Décompte des séances.</strong> Une séance planifiée et non annulée est décomptée

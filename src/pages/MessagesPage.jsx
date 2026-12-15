@@ -44,11 +44,11 @@ const AUTO_REPLIES = [
   },
   {
     test: /\b(programme|offre|protocole|information|seance|semaine|duree)/,
-    reply: "Trois formules, en direct à distance : 10 séances de 15 minutes, 13 semaines à raison de 15 minutes 5 fois par semaine, ou 26 semaines à raison de 30 minutes 3 fois par semaine. La visio permet de choisir le plus adapté.",
+    reply: "Trois formules, en direct à distance : 10 séances de 15 minutes en groupe, 13 semaines à raison de 15 minutes 5 fois par semaine, ou 26 semaines à raison de 30 minutes 3 fois par semaine. La visio permet de choisir le plus adapté.",
   },
   {
     test: /\b(horaire|heure|quand|matin|week)/,
-    reply: "Les séances ont lieu du lundi au dimanche : départ de 6h30 à 13h30 pour les formules de 13 et 26 semaines, de 12h00 à 12h30 pour la formule 10 séances. Les visios d'information se prennent du lundi au vendredi entre 14h00 et 19h00.",
+    reply: "Les séances ont lieu du lundi au dimanche : départ de 6h30 à 13h30 pour les formules de 13 et 26 semaines, de 12h00 à 12h30 pour la formule 10 séances, qui est une séance de groupe (connexion 5 minutes avant chaque séance). Les visios d'information se prennent du lundi au vendredi entre 14h00 et 19h00.",
   },
   {
     test: /\b(materiel|equipement|salle|lieu|distance|domicile)/,
