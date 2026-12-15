@@ -20,7 +20,7 @@ Toute commande implique que le Client ait pu prendre connaissance des présentes
 
 Article 2 – Description des offres
 Les prestations sont réalisées en direct à distance, selon les modalités convenues entre le Coach et le Client. Les offres actuellement proposées sont les suivantes :
-Protocole Impulsion : 10 séances de 15 minutes, selon un calendrier convenu avec le Coach.
+Protocole Impulsion : 10 séances collectives de 15 minutes, de 12h00 à 12h30, avec connexion 5 minutes avant chaque séance.
 Protocole Élite Rituels : accompagnement de 13 semaines, comprenant 5 séances de 15 minutes par semaine, avec paiement en trois échéances mensuelles.
 Protocole Clarté & Endurance : accompagnement de 26 semaines, comprenant 3 séances de 30 minutes par semaine.
 Le contenu détaillé, les objectifs, les éventuels exercices ou supports remis, les modalités de suivi, les dates ou périodes d’exécution et les éventuelles limites de la prestation sont précisés dans la proposition tarifaire adressée au Client. En cas de différence entre la présentation générale d’une offre et la proposition individualisée acceptée, cette dernière prévaut.
@@ -132,7 +132,7 @@ Ces cases doivent être indépendantes, non précochées et ne doivent pas être
 
 Annexe 3 – Choix de l’offre et acceptation
 Offre sélectionnée (une seule) :
-☐ Protocole Impulsion : 10 séances de 15 minutes.
+☐ Protocole Impulsion : 10 séances collectives de 15 minutes, de 12h00 à 12h30, connexion 5 minutes avant chaque séance.
 ☐ Protocole Élite Rituels : 13 semaines, 5 séances de 15 minutes par semaine.
 ☐ Protocole Clarté & Endurance : 26 semaines, 3 séances de 30 minutes par semaine.
 Référence de la proposition tarifaire : __________________
