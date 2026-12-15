@@ -43,7 +43,7 @@ const AUTO_REPLIES = [
   },
   {
     test: /\b(horaire|heure|quand|matin|week)/,
-    reply: "Les séances ont lieu du lundi au dimanche : départ de 6h30 à 13h30 pour les formules de 13 et 26 semaines, de 12h00 à 12h30 pour la formule 10 séances, qui est une séance de groupe (connexion 5 minutes avant chaque séance). Les visios d'information se prennent du lundi au vendredi entre 14h00 et 19h30.",
+    reply: "Les séances ont lieu du lundi au dimanche : départ de 6h30 à 13h30 pour les formules de 13 et 26 semaines, de 12h00 à 12h30 pour la formule 10 séances, qui est une séance de groupe. Pour les trois formules, connexion 5 minutes avant chaque séance. Les visios d'information se prennent du lundi au vendredi entre 14h00 et 19h30.",
   },
   {
     test: /\b(materiel|equipement|salle|lieu|distance|domicile)/,

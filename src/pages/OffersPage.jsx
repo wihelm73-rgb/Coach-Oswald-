@@ -30,7 +30,7 @@ const EXECUTIVE_PROTOCOLS = [
     name: 'Le Protocole Élite Rituels',
     subtitle: 'Optimisation flash haute fréquence',
     duration: '13 semaines',
-    rhythm: 'Rythme : 15 minutes • 5 fois par semaine',
+    rhythm: 'Rythme : 15 minutes • 5 fois par semaine • connexion 5 minutes avant chaque séance',
     durationLabel: 'Durée : 1 trimestre (13 semaines)',
     description:
       "Un format ultra-intensif à haute fréquence conçu pour les agendas en flux tendu. Ce protocole agit comme un catalyseur d'énergie matinal ou un reset de focus entre deux conseils d'administration, permettant de maintenir un niveau de vigilance et de tonicité maximal.",
@@ -48,7 +48,7 @@ const EXECUTIVE_PROTOCOLS = [
     name: 'Le Protocole Clarté & Endurance',
     subtitle: 'Ancrage profond & résilience executive',
     duration: '26 semaines',
-    rhythm: 'Rythme : 30 minutes • 3 fois par semaine',
+    rhythm: 'Rythme : 30 minutes • 3 fois par semaine • connexion 5 minutes avant chaque séance',
     durationLabel: 'Durée : 1 semestre (26 semaines)',
     description:
       "Un programme de fond pensé pour bâtir une endurance executive à toute épreuve et remodeler la silhouette de manière structurelle. Ce protocole semestriel permet d'installer des habitudes de performance durables et une résistance supérieure au stress de haute gouvernance.",

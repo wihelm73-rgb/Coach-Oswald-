@@ -5,8 +5,8 @@ import { envoyerAuServeur, creerReference, empreinte } from '../lib/envoiCgv';
 // Étapes : choix → récapitulatif (correction possible) → validation → accusé de réception.
 const OFFRES = [
   { id: 'impulsion', nom: 'Protocole Impulsion', detail: '10 séances de 15 minutes en groupe, de 12h00 à 12h30, connexion 5 minutes avant chaque séance' },
-  { id: 'elite-rituels', nom: 'Protocole Élite Rituels', detail: '13 semaines · 5 séances de 15 minutes par semaine' },
-  { id: 'clarte-endurance', nom: 'Protocole Clarté & Endurance', detail: '26 semaines · 3 séances de 30 minutes par semaine' },
+  { id: 'elite-rituels', nom: 'Protocole Élite Rituels', detail: '13 semaines · 5 séances de 15 minutes par semaine, connexion 5 minutes avant chaque séance' },
+  { id: 'clarte-endurance', nom: 'Protocole Clarté & Endurance', detail: '26 semaines · 3 séances de 30 minutes par semaine, connexion 5 minutes avant chaque séance' },
 ];
 
 const LS_SIGNATURE = 'oswald_cgv_signature';

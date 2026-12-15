@@ -21,8 +21,8 @@ Toute commande implique que le Client ait pu prendre connaissance des présentes
 Article 2 – Description des offres
 Les prestations sont réalisées en direct à distance, selon les modalités convenues entre le Coach et le Client. Les offres actuellement proposées sont les suivantes :
 Protocole Impulsion : 10 séances collectives de 15 minutes, de 12h00 à 12h30, avec connexion 5 minutes avant chaque séance.
-Protocole Élite Rituels : accompagnement de 13 semaines, comprenant 5 séances de 15 minutes par semaine, avec paiement en trois échéances mensuelles.
-Protocole Clarté & Endurance : accompagnement de 26 semaines, comprenant 3 séances de 30 minutes par semaine.
+Protocole Élite Rituels : accompagnement de 13 semaines, comprenant 5 séances de 15 minutes par semaine, avec connexion 5 minutes avant chaque séance et paiement en trois échéances mensuelles.
+Protocole Clarté & Endurance : accompagnement de 26 semaines, comprenant 3 séances de 30 minutes par semaine, avec connexion 5 minutes avant chaque séance.
 Le contenu détaillé, les objectifs, les éventuels exercices ou supports remis, les modalités de suivi, les dates ou périodes d’exécution et les éventuelles limites de la prestation sont précisés dans la proposition tarifaire adressée au Client. En cas de différence entre la présentation générale d’une offre et la proposition individualisée acceptée, cette dernière prévaut.
 Le coaching constitue un accompagnement sportif et de remise en forme. Il ne constitue ni un diagnostic, ni un acte de soin, ni une prescription médicale ou paramédicale. Le prestataire est tenu à une obligation de moyen et non de résultat.
 
@@ -51,7 +51,7 @@ Lorsque le Client a demandé le commencement anticipé et que la prestation a é
 Le remboursement des sommes dues à la suite d’une rétractation est effectué dans les délais légaux et par le même moyen de paiement, sauf accord exprès du Client pour un autre moyen n’occasionnant pas de frais.
 
 Article 7 – Planification, annulation et report des séances
-Les séances sont réalisées en direct à distance et planifiées d’un commun accord. Le Client doit disposer d’une connexion internet et d’un environnement lui permettant de suivre la séance dans des conditions raisonnables de sécurité.
+Les séances sont réalisées en direct à distance et planifiées d’un commun accord. Le Client doit disposer d’une connexion internet et d’un environnement lui permettant de suivre la séance dans des conditions raisonnables de sécurité. Pour les trois protocoles, le Client se connecte cinq (5) minutes avant le début de chaque séance.
 Toute demande d’annulation ou de report par le Client doit être communiquée au moins vingt-quatre (24) heures avant l’horaire prévu, par courriel ou par le canal de communication convenu. En cas de demande tardive ou d’absence non signalée, la séance est considérée comme due et décomptée du forfait, sauf accord contraire du Coach ou circonstance exceptionnelle dûment justifiée. Cette règle ne limite pas le droit légal de rétractation ni les droits du Client en cas d’inexécution imputable au Prestataire.
 En cas d’empêchement du Coach, celui-ci en informe le Client dès que possible et propose un report sans frais. Si le report ne peut raisonnablement être convenu ou si la prestation correspondante ne peut être fournie, le Client peut obtenir le remboursement de la partie non exécutée, sans préjudice de ses droits légaux.
 Les modalités de report ou de prolongation en cas d’indisponibilité prolongée du Client (notamment maladie ou blessure) sont convenues de bonne foi par écrit, en tenant compte de la durée de l’offre et des contraintes de planification et sur remise d’un certificat médical.
@@ -133,8 +133,8 @@ Ces cases doivent être indépendantes, non précochées et ne doivent pas être
 Annexe 3 – Choix de l’offre et acceptation
 Offre sélectionnée (une seule) :
 ☐ Protocole Impulsion : 10 séances collectives de 15 minutes, de 12h00 à 12h30, connexion 5 minutes avant chaque séance.
-☐ Protocole Élite Rituels : 13 semaines, 5 séances de 15 minutes par semaine.
-☐ Protocole Clarté & Endurance : 26 semaines, 3 séances de 30 minutes par semaine.
+☐ Protocole Élite Rituels : 13 semaines, 5 séances de 15 minutes par semaine, connexion 5 minutes avant chaque séance.
+☐ Protocole Clarté & Endurance : 26 semaines, 3 séances de 30 minutes par semaine, connexion 5 minutes avant chaque séance.
 Référence de la proposition tarifaire : __________________
 Prix total : __________________ € / Échéancier : __________________
 Date prévisionnelle de début : __________________

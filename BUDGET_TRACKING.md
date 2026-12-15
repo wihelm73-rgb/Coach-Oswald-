@@ -473,6 +473,7 @@
 
 - Offre 10 séances de 15 minutes mise à jour : séance de groupe de 12h00 à 12h30, connexion 5 minutes avant chaque séance (Offres, signature des CGV, audit, agenda, messagerie)
 - CGV mises à jour pour l'offre de groupe ; visios d'information étendues à 14h00-19h30 (messagerie et créneaux Calendly)
+- Connexion 5 minutes avant chaque séance étendue aux trois offres (Offres, CGV, signature des CGV, audit, agenda, messagerie) ; déploiement OVH par GitHub Actions
 
 ---
 

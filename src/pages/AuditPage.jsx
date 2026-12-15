@@ -244,7 +244,7 @@ export default function AuditPage({ preselectedProtocol }) {
             <div className="audit-rule">
               <strong>Règle de performance & sécurité :</strong> afin de maximiser l'efficacité de vos séances
               et de vous garantir un boost d'énergie optimal pour toute votre journée, les accompagnements
-              s'effectuent en début de journée (à partir de 6h30 pour les formules de 13 et 26 semaines, à la pause de midi, de 12h00 à 12h30, en groupe et avec connexion 5 minutes avant, pour la formule 10 séances). Aucune séance n'est assurée en fin de journée afin de
+              s'effectuent en début de journée (à partir de 6h30 pour les formules de 13 et 26 semaines, avec connexion 5 minutes avant chaque séance, à la pause de midi, de 12h00 à 12h30, en groupe et avec connexion 5 minutes avant, pour la formule 10 séances). Aucune séance n'est assurée en fin de journée afin de
               prévenir tout risque de blessure lié à la fatigue physique et cognitive accumulée durant votre
               activité professionnelle.
             </div>
