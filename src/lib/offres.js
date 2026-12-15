@@ -5,7 +5,7 @@ const demiHeures = Array.from({ length: 15 }, (_, i) => {
 }); // 06:30 → 13:30
 
 export const OFFRES = {
-  impulsion: { label: '10 séances · 15 minutes', total: 10, duree: 15, creneaux: ['12:00', '12:15', '12:30'], horaires: 'départ entre 12h00 et 12h30', creation: false },
+  impulsion: { label: '10 séances · 15 minutes', total: 10, duree: 15, creneaux: ['12:00', '12:15', '12:30'], horaires: 'séance de groupe de 12h00 à 12h30, connexion 5 minutes avant', creation: false },
   'elite-rituels': { label: '13 semaines · 15 minutes 5 fois / semaine', total: 65, duree: 15, creneaux: demiHeures, horaires: 'départ entre 6h30 et 13h30', creation: true },
   'clarte-endurance': { label: '26 semaines · 30 minutes 3 fois / semaine', total: 78, duree: 30, creneaux: demiHeures, horaires: 'départ entre 6h30 et 13h30', creation: true },
 };

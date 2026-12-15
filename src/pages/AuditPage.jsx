@@ -22,13 +22,13 @@ const DEFIS = [
 ];
 
 const PROTOCOLES = [
-  { id: 'impulsion', label: 'Protocole Impulsion', detail: '10 séances de 15 min' },
+  { id: 'impulsion', label: 'Protocole Impulsion', detail: '10 séances de 15 min en groupe' },
   { id: 'elite-rituels', label: 'Protocole Élite Rituels', detail: 'Format flash de 15 min | 5 fois par semaine' },
   { id: 'clarte-endurance', label: 'Protocole Clarté & Endurance', detail: 'Format de fond de 30 min | 3 fois par semaine' },
 ];
 
 const CRENEAUX = {
-  midi: [{ id: 'midi', label: 'Pause de midi', detail: 'départ entre 12h00 et 12h30' }],
+  midi: [{ id: 'midi', label: 'Pause de midi (séance de groupe)', detail: '12h00 - 12h30, connexion 5 minutes avant' }],
   matin: [
     { id: 'aube', label: 'Aube / Premier créneau', detail: '06h30 - 08h30' },
     { id: 'debut-matinee', label: 'Début de matinée', detail: '08h30 - 10h30' },
@@ -244,7 +244,7 @@ export default function AuditPage({ preselectedProtocol }) {
             <div className="audit-rule">
               <strong>Règle de performance & sécurité :</strong> afin de maximiser l'efficacité de vos séances
               et de vous garantir un boost d'énergie optimal pour toute votre journée, les accompagnements
-              s'effectuent en début de journée (à partir de 6h30 pour les formules de 13 et 26 semaines, à la pause de midi pour la formule 10 séances). Aucune séance n'est assurée en fin de journée afin de
+              s'effectuent en début de journée (à partir de 6h30 pour les formules de 13 et 26 semaines, à la pause de midi, de 12h00 à 12h30, en groupe et avec connexion 5 minutes avant, pour la formule 10 séances). Aucune séance n'est assurée en fin de journée afin de
               prévenir tout risque de blessure lié à la fatigue physique et cognitive accumulée durant votre
               activité professionnelle.
             </div>

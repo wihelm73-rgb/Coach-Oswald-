@@ -4,10 +4,10 @@
 
 | Métrique | Valeur |
 |----------|--------|
-| **Sessions** | 17 |
-| **Temps Total Passé** | ~735-785 min (~12h15-13h05) |
-| **Tokens Utilisés (cumul)** | ~2,600,000 (estimation) |
-| **Coût Total (cumul)** | **~€33.30** (estimation) |
+| **Sessions** | 18 |
+| **Temps Total Passé** | ~740-790 min (~12h20-13h10) |
+| **Tokens Utilisés (cumul)** | ~2,630,000 (estimation) |
+| **Coût Total (cumul)** | **~€33.60** (estimation) |
 
 ---
 
@@ -461,4 +461,18 @@
 
 ---
 
-**Dernière mise à jour**: 2026-12-14 · Session 17 · ~20 min · ~€1.50 (est.) · Canaux de contact et CGV
+# 🗓️ Session 18 — 2026-12-15
+
+| Métrique | Valeur |
+|----------|--------|
+| **Durée** | ~10 min (estimation) |
+| **Tokens** | ~30,000 (estimation) |
+| **Coût** | ~€0.30 (estimation) |
+
+## ✅ Ce qui a été réalisé
+
+- Offre 10 séances de 15 minutes mise à jour : séance de groupe de 12h00 à 12h30, connexion 5 minutes avant chaque séance (Offres, signature des CGV, audit, agenda, messagerie)
+
+---
+
+**Dernière mise à jour**: 2026-12-15 · Session 18 · ~10 min · ~€0.30 (est.) · Offre 10 séances en groupe
